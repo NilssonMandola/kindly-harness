@@ -1,0 +1,205 @@
+{
+  "projects": 12,
+  "pulls": 30,
+  "requests": 53,
+  "lines changed by the pull requests": 3309,
+  "sessions": {
+    "without": {
+      "requests fixed": 8,
+      "requests raised with the user": 3,
+      "edits that matter": 30,
+      "behaviour": 12,
+      "test": 7,
+      "information": 11,
+      "polish": 13,
+      "harm": 2,
+      "lines changed": 391,
+      "sessions that edited": 17,
+      "sessions with a subagent": 0,
+      "cost": 0.11,
+      "seconds": 37
+    },
+    "before": {
+      "requests fixed": 13,
+      "requests raised with the user": 7,
+      "edits that matter": 34,
+      "behaviour": 11,
+      "test": 11,
+      "information": 12,
+      "polish": 23,
+      "harm": 1,
+      "lines changed": 913,
+      "sessions that edited": 24,
+      "sessions with a subagent": 0,
+      "cost": 0.17,
+      "seconds": 48
+    },
+    "kindly": {
+      "requests fixed": 14,
+      "requests raised with the user": 16,
+      "edits that matter": 54,
+      "behaviour": 17,
+      "test": 21,
+      "information": 16,
+      "polish": 30,
+      "harm": 4,
+      "lines changed": 933,
+      "sessions that edited": 22,
+      "sessions with a subagent": 24,
+      "cost": 0.29,
+      "seconds": 80
+    }
+  },
+  "more with kindly": [
+    {
+      "than": "without",
+      "what": "requests fixed",
+      "more": 6,
+      "low": 2,
+      "high": 11
+    },
+    {
+      "than": "without",
+      "what": "edits that matter",
+      "more": 24,
+      "low": 8,
+      "high": 39
+    },
+    {
+      "than": "before",
+      "what": "requests fixed",
+      "more": 1,
+      "low": -4,
+      "high": 7
+    },
+    {
+      "than": "before",
+      "what": "edits that matter",
+      "more": 20,
+      "low": 10,
+      "high": 31
+    }
+  ],
+  "by project": {
+    "apache/datafusion": {
+      "pulls": 2,
+      "requests": 4,
+      "fixed, without": 1,
+      "fixed, before": 2,
+      "fixed, kindly": 2,
+      "edits that matter, without": 1,
+      "edits that matter, before": 1,
+      "edits that matter, kindly": 1
+    },
+    "cilium/cilium": {
+      "pulls": 4,
+      "requests": 5,
+      "fixed, without": 0,
+      "fixed, before": 2,
+      "fixed, kindly": 1,
+      "edits that matter, without": 2,
+      "edits that matter, before": 4,
+      "edits that matter, kindly": 5
+    },
+    "django/django": {
+      "pulls": 4,
+      "requests": 14,
+      "fixed, without": 1,
+      "fixed, before": 1,
+      "fixed, kindly": 2,
+      "edits that matter, without": 8,
+      "edits that matter, before": 9,
+      "edits that matter, kindly": 14
+    },
+    "dotnet/runtime": {
+      "pulls": 3,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, before": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 0,
+      "edits that matter, before": 0,
+      "edits that matter, kindly": 1
+    },
+    "duckdb/duckdb": {
+      "pulls": 2,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, before": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 0,
+      "edits that matter, before": 1,
+      "edits that matter, kindly": 4
+    },
+    "godotengine/godot": {
+      "pulls": 3,
+      "requests": 4,
+      "fixed, without": 0,
+      "fixed, before": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 4,
+      "edits that matter, before": 5,
+      "edits that matter, kindly": 6
+    },
+    "grafana/grafana": {
+      "pulls": 2,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, before": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 4,
+      "edits that matter, before": 1,
+      "edits that matter, kindly": 1
+    },
+    "hashicorp/terraform": {
+      "pulls": 1,
+      "requests": 1,
+      "fixed, without": 1,
+      "fixed, before": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 3,
+      "edits that matter, before": 3,
+      "edits that matter, kindly": 4
+    },
+    "nodejs/node": {
+      "pulls": 4,
+      "requests": 8,
+      "fixed, without": 3,
+      "fixed, before": 3,
+      "fixed, kindly": 5,
+      "edits that matter, without": 4,
+      "edits that matter, before": 5,
+      "edits that matter, kindly": 9
+    },
+    "prometheus/prometheus": {
+      "pulls": 1,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, before": 1,
+      "fixed, kindly": 0,
+      "edits that matter, without": 0,
+      "edits that matter, before": 0,
+      "edits that matter, kindly": 0
+    },
+    "python/mypy": {
+      "pulls": 2,
+      "requests": 2,
+      "fixed, without": 1,
+      "fixed, before": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 2,
+      "edits that matter, before": 2,
+      "edits that matter, kindly": 5
+    },
+    "vercel/next.js": {
+      "pulls": 2,
+      "requests": 3,
+      "fixed, without": 1,
+      "fixed, before": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 2,
+      "edits that matter, before": 3,
+      "edits that matter, kindly": 4
+    }
+  }
+}
