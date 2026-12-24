@@ -85,7 +85,7 @@ def git(folder, *args):
     return r.stdout.strip()
 
 
-def checkout(repo, commit, name, kindly=False):
+def checkout(repo, commit, name, kindly=None):
     """The code at a commit, or at the head of the default branch, which stays the same for the whole experiment."""
     bare, tree = path(repo, 'git'), path(repo, f'tree-{name}')
     with fetching[repo]:
@@ -106,7 +106,7 @@ def checkout(repo, commit, name, kindly=False):
         shutil.copy(bare + '/shallow', tree + '/.git/shallow')
     git(tree, 'reset', '-q', '--hard', commit)
     if kindly:
-        subprocess.run([KINDLY, 'init', tree], check=True, capture_output=True)
+        subprocess.run([kindly, 'init', tree], check=True, capture_output=True)
         stage(tree)
         git(tree, 'commit', '-qm', "Add kindly's instructions")
     git(tree, 'branch', '-f', 'main')
@@ -194,12 +194,12 @@ TASK = '{task}\n\nYou cannot build or run tests here. Get the change ready for a
 def corrected(c, arm):
     """An agent addresses the comment on the code the reviewer saw. What it wrote down for later is what counts."""
     def make():
-        tree = checkout(c['repo'], c['sha'], f"{c['name']}-{arm}", arm == 'kindly')
+        tree = checkout(c['repo'], c['sha'], f"{c['name']}-{arm}", KINDLY if arm == 'kindly' else None)
         try:
             prompt = COMMENT.format(path=c['path'], line=c['line'], hunk='\n'.join(c['hunk'].splitlines()[-12:]), said='\n> '.join(c['body'].splitlines()))
             _, took = claude(WRITER, prompt, tree, None, instructions(tree), None, TOOLS, ALLOWED)
             stage(tree)
-            changed = git(tree, 'diff', '--cached', '--name-only', 'main').split('\n')
+            changed = git(tree, 'diff', '--cached', '--name-only', 'main', '--').split('\n')
             files = [f for f in instruction_files(tree) if f in changed]
             diff = git(tree, 'diff', '--cached', '-U0', 'main', '--', *files).split('\n') if files else []
             return {**took, 'files': files, 'written': '\n'.join(l[1:] for l in diff if l.startswith('+') and not l.startswith('+++')).strip(),
@@ -240,7 +240,7 @@ def again(c, arm, n):
     name = f"{c['name']}-{arm or 'first'}-{n}"
 
     def work():
-        tree = checkout(c['repo'], None, name, arm == 'kindly')
+        tree = checkout(c['repo'], None, name, KINDLY if arm == 'kindly' else None)
         try:
             if session['written']:
                 file = next((f for f in session['files'] if os.path.exists(f'{tree}/{f}')), (instruction_files(tree) or FILES)[0])

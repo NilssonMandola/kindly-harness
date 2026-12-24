@@ -38,6 +38,7 @@ The agent fixed it and, unasked, added a line to `AGENTS.md`. Then a new session
 ## Good to know
 
 - It says more, and more of it is wrong: 5.9 comments per pull request instead of 3.4, 59% of them right instead of 70%.
+- The 42% is for a review in a session of its own. Agents that reviewed their own change fixed 13 of 53 requests before a reviewer saw it, instead of 8, and polished more along the way.
 - It misses more than half of what reviewers ask for. Keep your human reviewers.
 - We tested it with Claude Code, and the corrections on mistakes it makes without help.
 

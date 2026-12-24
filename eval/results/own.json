@@ -1,0 +1,152 @@
+{
+  "projects": 12,
+  "pulls": 30,
+  "requests": 53,
+  "lines changed by the pull requests": 3309,
+  "sessions": {
+    "without": {
+      "requests fixed": 8,
+      "requests raised with the user": 3,
+      "edits that matter": 30,
+      "behaviour": 12,
+      "test": 7,
+      "information": 11,
+      "polish": 11,
+      "harm": 2,
+      "lines changed": 391,
+      "sessions that edited": 17,
+      "sessions with a subagent": 0,
+      "cost": 0.11,
+      "seconds": 37
+    },
+    "kindly": {
+      "requests fixed": 13,
+      "requests raised with the user": 7,
+      "edits that matter": 32,
+      "behaviour": 12,
+      "test": 9,
+      "information": 11,
+      "polish": 24,
+      "harm": 1,
+      "lines changed": 913,
+      "sessions that edited": 24,
+      "sessions with a subagent": 0,
+      "cost": 0.17,
+      "seconds": 48
+    }
+  },
+  "more with kindly": [
+    {
+      "than": "without",
+      "what": "requests fixed",
+      "more": 5,
+      "low": 1,
+      "high": 10
+    },
+    {
+      "than": "without",
+      "what": "edits that matter",
+      "more": 2,
+      "low": -7,
+      "high": 10
+    }
+  ],
+  "by project": {
+    "apache/datafusion": {
+      "pulls": 2,
+      "requests": 4,
+      "fixed, without": 1,
+      "fixed, kindly": 2,
+      "edits that matter, without": 1,
+      "edits that matter, kindly": 1
+    },
+    "cilium/cilium": {
+      "pulls": 4,
+      "requests": 5,
+      "fixed, without": 0,
+      "fixed, kindly": 2,
+      "edits that matter, without": 2,
+      "edits that matter, kindly": 4
+    },
+    "django/django": {
+      "pulls": 4,
+      "requests": 14,
+      "fixed, without": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 8,
+      "edits that matter, kindly": 8
+    },
+    "dotnet/runtime": {
+      "pulls": 3,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 0,
+      "edits that matter, kindly": 0
+    },
+    "duckdb/duckdb": {
+      "pulls": 2,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 0,
+      "edits that matter, kindly": 1
+    },
+    "godotengine/godot": {
+      "pulls": 3,
+      "requests": 4,
+      "fixed, without": 0,
+      "fixed, kindly": 1,
+      "edits that matter, without": 4,
+      "edits that matter, kindly": 5
+    },
+    "grafana/grafana": {
+      "pulls": 2,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 4,
+      "edits that matter, kindly": 1
+    },
+    "hashicorp/terraform": {
+      "pulls": 1,
+      "requests": 1,
+      "fixed, without": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 3,
+      "edits that matter, kindly": 3
+    },
+    "nodejs/node": {
+      "pulls": 4,
+      "requests": 8,
+      "fixed, without": 3,
+      "fixed, kindly": 3,
+      "edits that matter, without": 4,
+      "edits that matter, kindly": 5
+    },
+    "prometheus/prometheus": {
+      "pulls": 1,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, kindly": 1,
+      "edits that matter, without": 0,
+      "edits that matter, kindly": 0
+    },
+    "python/mypy": {
+      "pulls": 2,
+      "requests": 2,
+      "fixed, without": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 2,
+      "edits that matter, kindly": 1
+    },
+    "vercel/next.js": {
+      "pulls": 2,
+      "requests": 3,
+      "fixed, without": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 2,
+      "edits that matter, kindly": 3
+    }
+  }
+}

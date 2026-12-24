@@ -35,6 +35,8 @@ The agent writes down how the project wants its code, and leaves out slips such 
 
 Have your AI reviewer run `kindly review --base <commit>` first, with the commit the pull request is compared with, and do what it prints.
 
+To hear less, keep only the comments with a likelihood of 30 or more. In [our test](../eval/README.md#the-likelihoods-are-worth-reading) that left 3.0 comments per pull request, 83% of them right, and they still caught more than an ordinary review.
+
 ## Install without Go
 
 The [releases](https://github.com/NilssonMandola/kindly-harness/releases) have builds for macOS, Linux and Windows, with checksums and build provenance.

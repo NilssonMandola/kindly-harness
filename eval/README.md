@@ -1,6 +1,6 @@
 # Does kindly help?
 
-Two experiments answer that for public repositories, in a way that could prove kindly wrong: [review.py](review.py) for `kindly review`, and [corrections.py](corrections.py) for what `kindly init` adds. Both ran with Claude Code; other agents are not tested.
+Three experiments answer that for public repositories, in a way that could prove kindly wrong: [review.py](review.py) for a review in a session of its own, [own.py](own.py) for an agent that reviews its own change, and [corrections.py](corrections.py) for corrections. All ran with Claude Code; other agents are not tested.
 
 ## Numbers to quote
 
@@ -9,6 +9,7 @@ Two experiments answer that for public repositories, in a way that could prove k
 | Reviews catch 56% more of what reviewers ask for | 70 instead of 45 of 166, in 84 pull requests of 14 projects | The likely range is 28% to 119%, and it makes more comments: 5.9 instead of 3.4 |
 | Twice as many catches for the money | 4.5 instead of 2.1 for every dollar at API prices | $0.18 instead of $0.25 per pull request |
 | Twice as many pull requests where the AI caught everything | 22 instead of 11 of 75 | Counted afterwards, not a measure we chose before the test |
+| Agents fix more of what reviewers would ask for before anybody reviews | 13 instead of 8 of 53 requests, in 30 pull requests of 12 projects | The likely range is 1 to 10 more. They also change more lines, 913 instead of 391 |
 | Agents write corrections down without being asked | 20 of 20, and 0 of 20 without kindly | One session each |
 | A corrected mistake rarely comes back | 2 of 20 new sessions (10%) instead of 51 of 60 (85%) | For mistakes the AI makes by itself, in tasks that invite them |
 | No clutter | 0 of 10 comments about one place left a line | |
@@ -48,6 +49,40 @@ All comments of both reviews is the measure we settled on before the test. With 
 - Reviewers miss things too. An AI comment that matches no request can still be right, which is what the last row of the table is about.
 - The ordinary review is a prompt of three sentences that asks for the problems, a line and a likelihood for each. A team that has tuned its own prompt will gain less.
 
+## The likelihoods are worth reading
+
+The brief asks for a likelihood from 0 to 100 with every comment. We looked at them after the test, on the same reviews:
+
+| kindly's comments | Per pull request | Right | Requests caught |
+|---|---|---|---|
+| All | 5.9 | 59% | 70 |
+| 30 and over | 3.0 | 83% | 51 |
+| 45 and over | 1.0 | 94% | 37 |
+| All of the ordinary review | 3.4 | 70% | 45 |
+
+# The own change: what does an agent fix before anybody reviews?
+
+After `kindly init` it is mostly the agent itself that runs `kindly review`, on work it has just done.
+
+1. **Make the change its own.** An agent gets a real pull request, as it was before its review, applies it and commits it.
+2. **Ask for a pull request.** In the same session the user says: get it ready. Once in the project as it is, and once after `kindly init`.
+3. **Judge.** A stronger model sees both results without knowing which is which. It says which of the reviewers' requests the agent's later edits had already dealt with, and what every edit was worth.
+
+The 12 projects had not been used for anything before: Cilium, DataFusion, Django, .NET, DuckDB, Godot, Grafana, mypy, Next.js, Node.js, Prometheus and Terraform. Of 48 pull requests picked at random we left out those with more than 25,000 characters of changes or without a request, and one that has since disappeared from GitHub.
+
+| | Without kindly | With kindly |
+|---|---|---|
+| Pull requests, projects, requests | 30, 12, 53 | the same |
+| Requests fixed before the review | 8 (15%) | 13 (25%): 5 more, 1 to 10 |
+| Requests not fixed, but raised with the user | 3 | 7 |
+| Edits that matter: behaviour, tests, false or missing information | 30 | 32: 2 more, 7 fewer to 10 more |
+| Edits that are only polish | 11 | 24 |
+| Harmful edits | 2 | 1 |
+| Lines changed, on pull requests of 3,309 lines | 391 | 913 |
+| Getting it ready | $0.11, 37 seconds | $0.17, 48 seconds |
+
+We had decided to claim only what stays above zero in the 95% interval. So kindly made agents fix more of what reviewers ask for, and the test did not show that they fix more bugs. It is a small test: without Godot, where our script first failed on a name, the lower end of the range is 0. Everything per project is in [own.json](results/own.json).
+
 # Corrections: does a mistake come back?
 
 1. **Take real corrections.** A model picked 39 from recent review comments in 10 of the projects above: things reviewers would ask for again. For each it wrote a small task elsewhere in the same project that invites the mistake, without hinting at it.
@@ -83,17 +118,23 @@ Each of these was in kindly until its measurement came in.
 | Lint rules that a model writes from past review comments | Caught 1 of 461 requested changes in 18 projects |
 | Checks that a model writes from past review comments | Caught 38 of the 461 together with the rules, and added 28 to a timid AI review that caught 71. Just asking that AI for more comments gained more. One in six newer comments repeated an older one, which is the most that learning from them could catch |
 | Rules and checks that keep a project's corrections, run before each commit, in CI and in reviews | The mistake came back in 3 of 60 sessions, and with a plain line in `AGENTS.md` in 7 of 60. That can be chance (0 to 15 points), and missed the mark we had set. The line needs no hook, no CI and no tool. Counts are in [rules-or-a-line.json](results/rules-or-a-line.json) |
+| Other words for what to look for: read the change twice, once for behaviour and once as the next maintainer; two reviewers with one half each; check every comment before giving it | On 13 of the 84 pull requests, with 74 requests, they caught 38, 36 and 30, and the words that ship 35. The first two made more comments, and fewer of them were right. We stopped there, about halfway |
+| A subagent that knows nothing of the change reviews it, and the agent fixes what it finds | On 14 of the 84 pull requests, with 61 requests, agents fixed 27 instead of 24, and made 63 instead of 37 edits that matter. They also added 1,687 changed lines instead of 731, half of the pull requests again, and 6 harmful edits instead of 1 |
+| The same, with the smallest edit and no matters of taste | Two wordings kept the edits small, but lost over a quarter of those that matter. They missed the mark we had set |
 | Lint rules for every project | Where reviewers had commented on code such a rule flags, they asked for what the rule wants in 16 of 19 cases for tests that sleep, 12 of 30 for commented-out code, about 20 of 223 for TODO comments, and almost never for the rest. In 4,500 commits of 15 projects, about 9 in 10 alarms about commented-out code were false |
 | Failing when a lockfile lags behind | 3 alarms in 360 dependency changes, all three false |
 | Longer instructions that take the AI through the review step by step | Caught 44 where the short ones caught 45, of 100 |
 
 # Run it
 
-Both need `gh`, `git` and Claude Code, and spend real money at API prices: about $0.55 per pull request for the first, and about $2 for each correction that gets through to the test for the second. The models are yours to choose; for the results above, a larger one judged and a smaller one worked.
+They need `gh`, `git` and Claude Code, and spend real money at API prices: about $0.55 per pull request for the first, $0.65 for the second, and $2 for each correction that gets through to the test for the third. The models are yours to choose; for the results above, a larger one judged and a smaller one worked.
 
 ```sh
 REVIEWER=<model> JUDGE=<model> python3 eval/review.py run cli/cli rails/rails
 python3 eval/review.py report cli/cli rails/rails
+
+WRITER=<model> JUDGE=<model> BUDGET=20 python3 eval/own.py run cli/cli rails/rails
+python3 eval/own.py report cli/cli rails/rails
 
 WRITER=<model> JUDGE=<model> BUDGET=20 python3 eval/corrections.py run cli/cli rails/rails
 python3 eval/corrections.py report cli/cli rails/rails
@@ -101,4 +142,4 @@ python3 eval/corrections.py report cli/cli rails/rails
 
 `python3 eval/chart.py` draws the chart in the README from `results/`.
 
-`KINDLY` is the kindly to test. What the scripts read, every answer, and the cost, time, turns and tokens of every session land in `eval/data/`, which git ignores. New comments arrive every day, so a new run tests newer pull requests than these did. The results above came from the scripts these two were cleaned up from, so expect the same method and not the same numbers.
+`KINDLY` is the kindly to test. What the scripts read, every answer, and the cost, time, turns and tokens of every session land in `eval/data/`, which git ignores. New comments arrive every day, so a new run tests newer pull requests than these did. The results for reviews and corrections came from the scripts these were cleaned up from, so expect the same method and not the same numbers.
