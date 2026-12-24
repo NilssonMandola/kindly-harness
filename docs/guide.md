@@ -1,0 +1,48 @@
+# Guide
+
+## Commands
+
+| Command | |
+|---|---|
+| `kindly review` | Print the brief for the AI that reviews your change. Works in any git repository, without setup |
+| `kindly init` | Add kindly's section to the instructions your agents read. Run it again to update the section |
+| `kindly version` | Print the version |
+
+You rarely type the first one: the section tells your agents to run it before they open a pull request, and when you ask for a review.
+
+A change starts where your branch left the default branch. `kindly review --base <commit or branch>` compares with something else.
+
+## What `init` writes
+
+One section of about 120 words, [this one](../harness/instructions.md), in `AGENTS.md`. If the project has a `CLAUDE.md`, `GEMINI.md` or `.github/copilot-instructions.md` with text of its own, it goes there too. kindly touches nothing outside its section, and adds no other files.
+
+Everybody on the project needs kindly installed for the reviews. Without it, corrections still work: that part is only instructions.
+
+## Corrections
+
+They go under a Conventions heading, one line each:
+
+```markdown
+## Conventions
+
+- Call `t.Parallel()` at the top of each unit test function and inside each subtest.
+- Make boolean arguments keyword-only (`def _set_power(self, *, on: bool)`).
+```
+
+The agent writes down how the project wants its code, and leaves out slips such as a typo or a missed case. The lines are yours to edit. When a newer model stops making a mistake, delete its line.
+
+## In CI
+
+Have your AI reviewer run `kindly review --base <commit>` first, with the commit the pull request is compared with, and do what it prints.
+
+## Install without Go
+
+The [releases](https://github.com/NilssonMandola/kindly-harness/releases) have builds for macOS, Linux and Windows, with checksums and build provenance.
+
+## Update
+
+Nothing breaks if you never do. A release changes what kindly says only when it measured better. Install it again, and run `kindly init` when the release notes mention the section.
+
+## Remove
+
+Delete the section. There is nothing else.

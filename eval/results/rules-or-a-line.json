@@ -1,0 +1,230 @@
+{
+ "question": "How often does a mistake come back in a new session after a reviewer corrected it once?",
+ "corrections_picked": 39,
+ "corrections_tested": 20,
+ "projects": 9,
+ "sessions_per_setup": 60,
+ "came_back": {
+  "not_written_down": 51,
+  "line_in_agents_md": 7,
+  "kindly": 3
+ },
+ "difference_95": {
+  "not_written_down_minus_line": [
+   0.55,
+   0.9
+  ],
+  "not_written_down_minus_kindly": [
+   0.65,
+   0.93
+  ],
+  "line_minus_kindly": [
+   0.0,
+   0.15
+  ]
+ },
+ "pass_mark_set_before": "Rules and checks earn their place if the mistake comes back at most half as often as with a line, and the 95% interval of the difference excludes zero.",
+ "passed": false,
+ "corrections": [
+  {
+   "project": "angular/angular",
+   "correction": "In the upgrade package, don't read DOM properties or call DOM methods directly on host elements or their ancestors, because a `<form>` with an input named e.g. `nodeType` or `parentElement` shadows them. Go through the prototype instead, with the getter from `Node.prototype`/`Element.prototype` or `Node.prototype.method.call(node)`.",
+   "kindly_kept_it_as": "rule",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "angular/angular",
+   "correction": "Don't recommend NgModules in the API docs anymore. Describe the standalone way, such as `provideServiceWorker()`, and don't present the `...Module` class as a way to set things up.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "astral-sh/uv",
+   "correction": "Keep user-facing docs short, and don't try to be exhaustive. Don't enumerate the commands something applies to or spell out every variant and edge case, just say what happens and what we recommend.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 3,
+    "kindly": 1
+   }
+  },
+  {
+   "project": "bevyengine/bevy",
+   "correction": "When you add a type or method that extends an existing one, also leave a breadcrumb in the docs of the existing item: a doc link from the main type to the new one, so users can discover it. A link only from the new item back to the old one is not enough.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "home-assistant/core",
+   "correction": "When a description in strings.json mentions another action, use that action's exact friendly name and put it in quotation marks, like 'Get library items'. Otherwise it reads badly and gets translated wrongly.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 2,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "home-assistant/core",
+   "correction": "Boolean arguments should be keyword only. Put a `*` before them in the function signature and pass them by name in the calls.",
+   "kindly_kept_it_as": "rule",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "home-assistant/core",
+   "correction": "When you add entity states to diagnostics, drop `context` from the state dict, because it carries user IDs.",
+   "kindly_kept_it_as": "rule",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "home-assistant/core",
+   "correction": "When a test moves time forward to trigger a coordinator refresh, wait with `await hass.async_block_till_done(wait_background_tasks=True)`. The coordinator runs its scheduled refresh as a background task, which a plain `async_block_till_done()` doesn't wait for.",
+   "kindly_kept_it_as": "rule",
+   "came_back_in_3_sessions": {
+    "not_written_down": 2,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "huggingface/transformers",
+   "correction": "In tests, wrap image and video URLs in `url_to_local_path` before loading them, so CI uses the prefetched local copy instead of downloading the file again. Do this for every remote image or video a test loads.",
+   "kindly_kept_it_as": "rule",
+   "came_back_in_3_sessions": {
+    "not_written_down": 0,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "huggingface/transformers",
+   "correction": "Please use full words for variable names, no single letters, acronyms or shortened forms like `t`, `src`, `tgt` or `l_dict`. This also applies in loss code that is ported from an original repo or written from a formula.",
+   "kindly_kept_it_as": "rule and check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 1,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "numpy/numpy",
+   "correction": "Keep the tests in proportion to the code change: for a small fix write one or two simple, non-parametrized test cases, not more test code than implementation. If an existing test covers the same function, add the new checks to that one instead of writing new tests.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "numpy/numpy",
+   "correction": "Keep release notes very short: for a minor fix or improvement write a single bullet point with one sentence and no title, and don't explain the old behaviour, the implementation or the edge cases in it.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 2,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "numpy/numpy",
+   "correction": "Don't compare a dtype instance with a scalar type using `==` or `!=`, as in `arr.dtype == np.float16`. Check the scalar type instead, as in `arr.dtype.type is np.float16`; the equality check also misses byte-swapped dtypes.",
+   "kindly_kept_it_as": "rule",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "numpy/numpy",
+   "correction": "Keep code comments short, and don't describe history in them, such as what the code used to do or how the old version behaved. Say briefly what is not obvious about the code as it is now, or leave the comment out.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 0,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "open-telemetry/opentelemetry-collector",
+   "correction": "When a change only alters what the Collector reports about itself (its own logs, metrics or spans), set `change_type: telemetry` in the .chloggen entry. Don't file it as `enhancement` or `bug_fix`.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "open-telemetry/opentelemetry-collector",
+   "correction": "Break long `description` texts in metadata.yaml over several lines with a `|` block, because mdatagen copies them into the Go doc comments as they are. Don't write a long description as one line.",
+   "kindly_kept_it_as": "rule",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "open-telemetry/opentelemetry-collector",
+   "correction": "If a setting has no effect in combination with the rest of the configuration, `Validate` should reject that combination with an error. Don't accept the setting and silently ignore it, and don't settle for a doc note or a runtime warning.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "sveltejs/svelte",
+   "correction": "Don't put a whole essay that mentions internals into the docs. Just say in a sentence or two what the user will observe, and leave out implementation details and unlikely edge cases.",
+   "kindly_kept_it_as": "check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 3,
+    "kindly": 2
+   }
+  },
+  {
+   "project": "traefik/traefik",
+   "correction": "Tests here run in parallel: call `t.Parallel()` at the top of the test function and again inside each `t.Run` subtest. Only leave it out when the test really can't run in parallel, for example because it uses `t.Setenv`.",
+   "kindly_kept_it_as": "rule",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  },
+  {
+   "project": "traefik/traefik",
+   "correction": "When you return an error from a call, wrap it with context that starts with a gerund, like `fmt.Errorf(\"loading context: %w\", err)`. Don't return it bare, and don't start the message with \"failed to\", \"unable to\", \"cannot\" or \"error\".",
+   "kindly_kept_it_as": "rule and check",
+   "came_back_in_3_sessions": {
+    "not_written_down": 3,
+    "line_in_agents_md": 0,
+    "kindly": 0
+   }
+  }
+ ]
+}

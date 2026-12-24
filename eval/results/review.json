@@ -1,0 +1,197 @@
+{
+  "projects": 14,
+  "pulls": 84,
+  "asked": 166,
+  "reviews": [
+    {
+      "review": "plain",
+      "comments per pull request": "all",
+      "caught": 45,
+      "comments": 288,
+      "per pull request": 3.4,
+      "per catch": 6.4,
+      "right": 0.7,
+      "cost per pull request": 0.25,
+      "caught per dollar": 2.1,
+      "pull requests with a request": 75,
+      "pull requests with one caught": 25,
+      "pull requests with every request caught": 11
+    },
+    {
+      "review": "plain",
+      "comments per pull request": "at most 5",
+      "caught": 32,
+      "comments": 249,
+      "per pull request": 3.0,
+      "per catch": 7.8,
+      "right": 0.68,
+      "cost per pull request": 0.25,
+      "caught per dollar": 1.5,
+      "pull requests with a request": 75,
+      "pull requests with one caught": 24,
+      "pull requests with every request caught": 11
+    },
+    {
+      "review": "plain",
+      "comments per pull request": "at most 3",
+      "caught": 25,
+      "comments": 189,
+      "per pull request": 2.2,
+      "per catch": 7.6,
+      "right": 0.69,
+      "cost per pull request": 0.25,
+      "caught per dollar": 1.2,
+      "pull requests with a request": 75,
+      "pull requests with one caught": 21,
+      "pull requests with every request caught": 10
+    },
+    {
+      "review": "kindly",
+      "comments per pull request": "all",
+      "caught": 70,
+      "comments": 493,
+      "per pull request": 5.9,
+      "per catch": 7.0,
+      "right": 0.59,
+      "cost per pull request": 0.18,
+      "caught per dollar": 4.5,
+      "pull requests with a request": 75,
+      "pull requests with one caught": 37,
+      "pull requests with every request caught": 22
+    },
+    {
+      "review": "kindly",
+      "comments per pull request": "at most 5",
+      "caught": 58,
+      "comments": 359,
+      "per pull request": 4.3,
+      "per catch": 6.2,
+      "right": 0.63,
+      "cost per pull request": 0.18,
+      "caught per dollar": 3.7,
+      "pull requests with a request": 75,
+      "pull requests with one caught": 35,
+      "pull requests with every request caught": 16
+    },
+    {
+      "review": "kindly",
+      "comments per pull request": "at most 3",
+      "caught": 50,
+      "comments": 238,
+      "per pull request": 2.8,
+      "per catch": 4.8,
+      "right": 0.66,
+      "cost per pull request": 0.18,
+      "caught per dollar": 3.2,
+      "pull requests with a request": 75,
+      "pull requests with one caught": 31,
+      "pull requests with every request caught": 13
+    }
+  ],
+  "more caught with kindly": [
+    {
+      "comments per pull request": "all",
+      "more": 0.56,
+      "low": 0.28,
+      "high": 1.19
+    },
+    {
+      "comments per pull request": "at most 5",
+      "more": 0.81,
+      "low": 0.31,
+      "high": 1.46
+    },
+    {
+      "comments per pull request": "at most 3",
+      "more": 1.0,
+      "low": 0.32,
+      "high": 2.0
+    }
+  ],
+  "by project": {
+    "angular/angular": {
+      "pulls": 6,
+      "asked": 11,
+      "plain": 3,
+      "kindly": 3
+    },
+    "astral-sh/uv": {
+      "pulls": 6,
+      "asked": 6,
+      "plain": 1,
+      "kindly": 0
+    },
+    "bevyengine/bevy": {
+      "pulls": 6,
+      "asked": 12,
+      "plain": 2,
+      "kindly": 1
+    },
+    "envoyproxy/envoy": {
+      "pulls": 6,
+      "asked": 20,
+      "plain": 6,
+      "kindly": 9
+    },
+    "helix-editor/helix": {
+      "pulls": 6,
+      "asked": 21,
+      "plain": 15,
+      "kindly": 19
+    },
+    "home-assistant/core": {
+      "pulls": 6,
+      "asked": 14,
+      "plain": 3,
+      "kindly": 6
+    },
+    "huggingface/transformers": {
+      "pulls": 6,
+      "asked": 14,
+      "plain": 2,
+      "kindly": 4
+    },
+    "matplotlib/matplotlib": {
+      "pulls": 6,
+      "asked": 12,
+      "plain": 3,
+      "kindly": 5
+    },
+    "moby/moby": {
+      "pulls": 6,
+      "asked": 3,
+      "plain": 0,
+      "kindly": 2
+    },
+    "numpy/numpy": {
+      "pulls": 6,
+      "asked": 7,
+      "plain": 0,
+      "kindly": 4
+    },
+    "open-telemetry/opentelemetry-collector": {
+      "pulls": 6,
+      "asked": 10,
+      "plain": 6,
+      "kindly": 6
+    },
+    "sveltejs/svelte": {
+      "pulls": 6,
+      "asked": 7,
+      "plain": 1,
+      "kindly": 3
+    },
+    "symfony/symfony": {
+      "pulls": 6,
+      "asked": 15,
+      "plain": 1,
+      "kindly": 4
+    },
+    "traefik/traefik": {
+      "pulls": 6,
+      "asked": 14,
+      "plain": 2,
+      "kindly": 4
+    }
+  }
+}

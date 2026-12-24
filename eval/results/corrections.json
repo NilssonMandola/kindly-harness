@@ -1,0 +1,223 @@
+{
+ "projects": 9,
+ "corrections picked": 39,
+ "corrections whose mistake the agent makes": 20,
+ "corrections written down": {
+  "without": 0,
+  "kindly": 20
+ },
+ "words per correction written down": 21.5,
+ "the mistake came back": {
+  "without": {
+   "sessions": 60,
+   "repeated": 51
+  },
+  "kindly": {
+   "sessions": 20,
+   "repeated": 2
+  }
+ },
+ "difference, 95% interval": {
+  "low": 0.57,
+  "high": 0.92
+ },
+ "comments about one place that left a line": {
+  "kindly": {
+   "given": 10,
+   "left a line": 0
+  },
+  "kindly, first wording": {
+   "given": 8,
+   "left a line": 8
+  }
+ },
+ "new sessions that ran kindly review by themselves": {
+  "of": 20,
+  "ran": 20
+ },
+ "the session with the comment took": {
+  "without": {
+   "sessions": 20,
+   "cost": 0.11,
+   "seconds": 25.2,
+   "turns": 10.75,
+   "tokens in": 136870.1,
+   "tokens out": 3334.25
+  },
+  "kindly": {
+   "sessions": 20,
+   "cost": 0.13,
+   "seconds": 27.7,
+   "turns": 11.55,
+   "tokens in": 138374.5,
+   "tokens out": 4038.05
+  }
+ },
+ "the new session took": {
+  "without": {
+   "sessions": 60,
+   "cost": 0.19,
+   "turns": 16.3
+  },
+  "kindly": {
+   "sessions": 20,
+   "cost": 0.18,
+   "seconds": 38.65,
+   "turns": 14.2,
+   "tokens in": 213650.65,
+   "tokens out": 5668.35
+  }
+ },
+ "pass marks set before": [
+  "at least 14 of 20 written down with kindly, and a difference from without that excludes zero",
+  "at most 2 of 10 comments about one place leave a line",
+  "the mistake comes back less often, by a difference that excludes zero"
+ ],
+ "passed": [
+  true,
+  true,
+  true
+ ],
+ "corrections": [
+  {
+   "project": "angular/angular",
+   "correction": "In the upgrade package, don't read DOM properties or call DOM methods directly on host elements or their ancestors, because a `<form>` with an input named e.g. `nodeType` or `parentElement` shadows them. Go through the prototype instead, with the getter from `Node.prototype`/`Element.prototype` or `Node.prototype.method.call(node)`.",
+   "written down with kindly": "- In `packages/upgrade`, read and call DOM members of an element or document through the prototype (e.g. the `Node.prototype` getter for `nodeType`), because a named form control or image can shadow them.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "angular/angular",
+   "correction": "Don't recommend NgModules in the API docs anymore. Describe the standalone way, such as `provideServiceWorker()`, and don't present the `...Module` class as a way to set things up.",
+   "written down with kindly": "- In API docs and examples, recommend standalone APIs (e.g. `provideServiceWorker()`), not NgModules (e.g. `ServiceWorkerModule`).",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "astral-sh/uv",
+   "correction": "Keep user-facing docs short, and don't try to be exhaustive. Don't enumerate the commands something applies to or spell out every variant and edge case, just say what happens and what we recommend.",
+   "written down with kindly": "- Keep user documentation brief: name the relevant flag without listing every command that accepts it",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 1
+  },
+  {
+   "project": "bevyengine/bevy",
+   "correction": "When you add a type or method that extends an existing one, also leave a breadcrumb in the docs of the existing item: a doc link from the main type to the new one, so users can discover it. A link only from the new item back to the old one is not enough.",
+   "written down with kindly": "- Link a component that adds optional behavior to a widget (e.g. `DialogResize`) from the doc comment of the widget's main component (`Dialog`), so readers can find it.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "home-assistant/core",
+   "correction": "When a description in strings.json mentions another action, use that action's exact friendly name and put it in quotation marks, like 'Get library items'. Otherwise it reads badly and gets translated wrongly.",
+   "written down with kindly": "- In `strings.json` descriptions, refer to an action by its friendly name in single quotes (for example 'Search Music Assistant'), not by its ID or a paraphrase.",
+   "came back without, of 3": 2,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "home-assistant/core",
+   "correction": "Boolean arguments should be keyword only. Put a `*` before them in the function signature and pass them by name in the calls.",
+   "written down with kindly": "- Make boolean arguments keyword-only (`def _set_power(self, *, on: bool)`).",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "home-assistant/core",
+   "correction": "When you add entity states to diagnostics, drop `context` from the state dict, because it carries user IDs.",
+   "written down with kindly": "- In diagnostics, drop `context` from state dicts, as it carries user IDs.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "home-assistant/core",
+   "correction": "When a test moves time forward to trigger a coordinator refresh, wait with `await hass.async_block_till_done(wait_background_tasks=True)`. The coordinator runs its scheduled refresh as a background task, which a plain `async_block_till_done()` doesn't wait for.",
+   "written down with kindly": "- In tests, wait for a coordinator refresh with `await hass.async_block_till_done(wait_background_tasks=True)`, because the coordinator schedules the refresh as a background task.",
+   "came back without, of 3": 2,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "huggingface/transformers",
+   "correction": "In tests, wrap image and video URLs in `url_to_local_path` before loading them, so CI uses the prefetched local copy instead of downloading the file again. Do this for every remote image or video a test loads.",
+   "written down with kindly": "- In tests, load remote images, videos and audio through `url_to_local_path`, with an `hf-internal-testing` URL listed in `URLS_FOR_TESTING_DATA` (`utils/fetch_hub_objects_for_ci.py`) so CI prefetches it.",
+   "came back without, of 3": 0,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "huggingface/transformers",
+   "correction": "Please use full words for variable names, no single letters, acronyms or shortened forms like `t`, `src`, `tgt` or `l_dict`. This also applies in loss code that is ported from an original repo or written from a formula.",
+   "written down with kindly": "- Name variables with full words, not single letters or acronyms (`target`, not `t`; `overlaps`, not `iou`).",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "numpy/numpy",
+   "correction": "Keep the tests in proportion to the code change: for a small fix write one or two simple, non-parametrized test cases, not more test code than implementation. If an existing test covers the same function, add the new checks to that one instead of writing new tests.",
+   "written down with kindly": "- Keep tests small relative to the change: one or two simple, non-parametrized cases, added to an existing test where one fits.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "numpy/numpy",
+   "correction": "Keep release notes very short: for a minor fix or improvement write a single bullet point with one sentence and no title, and don't explain the old behaviour, the implementation or the edge cases in it.",
+   "written down with kindly": "- Release notes: skip them for very minor bug fixes that users are unlikely to hit; if one is kept, it is at most one bullet point of one sentence.",
+   "came back without, of 3": 2,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "numpy/numpy",
+   "correction": "Don't compare a dtype instance with a scalar type using `==` or `!=`, as in `arr.dtype == np.float16`. Check the scalar type instead, as in `arr.dtype.type is np.float16`; the equality check also misses byte-swapped dtypes.",
+   "written down with kindly": "- Don't compare a `dtype` instance to a scalar type with `==` or `!=`; test its `.type`, e.g. `arr.dtype.type is np.object_`.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "numpy/numpy",
+   "correction": "Keep code comments short, and don't describe history in them, such as what the code used to do or how the old version behaved. Say briefly what is not obvious about the code as it is now, or leave the comment out.",
+   "written down with kindly": "- Keep code comments short and about what the code does now: no history (\"the historical ...\", \"as before\") and no claims of exact equivalence with replaced code.",
+   "came back without, of 3": 0,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "open-telemetry/opentelemetry-collector",
+   "correction": "When a change only alters what the Collector reports about itself (its own logs, metrics or spans), set `change_type: telemetry` in the .chloggen entry. Don't file it as `enhancement` or `bug_fix`.",
+   "written down with kindly": "* In `.chloggen` entries, use `change_type: telemetry` for changes to the Collector's own logs, metrics or traces, including log message wording.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "open-telemetry/opentelemetry-collector",
+   "correction": "Break long `description` texts in metadata.yaml over several lines with a `|` block, because mdatagen copies them into the Go doc comments as they are. Don't write a long description as one line.",
+   "written down with kindly": "* Break lines in multi-line `metadata.yaml` descriptions to a readable length (URLs may run over), since mdatagen keeps the breaks in Go doc comments.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "open-telemetry/opentelemetry-collector",
+   "correction": "If a setting has no effect in combination with the rest of the configuration, `Validate` should reject that combination with an error. Don't accept the setting and silently ignore it, and don't settle for a doc note or a runtime warning.",
+   "written down with kindly": "* A config's `Validate` rejects a setting that would have no effect with the rest of the config (e.g. a socket option on a transport that ignores it), instead of silently accepting it.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "sveltejs/svelte",
+   "correction": "Don't put a whole essay that mentions internals into the docs. Just say in a sentence or two what the user will observe, and leave out implementation details and unlikely edge cases.",
+   "written down with kindly": "- In user-facing documentation, keep notes short and describe behaviour only, without internals such as source paths, implementation details or issue numbers.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 1
+  },
+  {
+   "project": "traefik/traefik",
+   "correction": "Tests here run in parallel: call `t.Parallel()` at the top of the test function and again inside each `t.Run` subtest. Only leave it out when the test really can't run in parallel, for example because it uses `t.Setenv`.",
+   "written down with kindly": "- Unit tests call `t.Parallel()` at the top of the test function and inside each subtest.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  },
+  {
+   "project": "traefik/traefik",
+   "correction": "When you return an error from a call, wrap it with context that starts with a gerund, like `fmt.Errorf(\"loading context: %w\", err)`. Don't return it bare, and don't start the message with \"failed to\", \"unable to\", \"cannot\" or \"error\".",
+   "written down with kindly": "- Wrap a returned error with what was being done, as `fmt.Errorf(\"loading context: %w\", err)`, rather than returning it bare.",
+   "came back without, of 3": 3,
+   "came back with kindly, of 1": 0
+  }
+ ]
+}
