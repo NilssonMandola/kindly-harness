@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 212" width="640" height="212" role="img" aria-label="Reviewer requests the AI caught: 27% without kindly, 42% with kindly. Corrected mistakes that came back: 85% without kindly, 10% with kindly." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15">
+<text x="0" y="18" fill="#efefef" font-size="17" font-weight="600">Reviewer requests the AI caught<tspan dx="10" fill="#9c9c9c" font-size="14" font-weight="400">higher is better</tspan></text>
+<text x="120" y="49" fill="#efefef" text-anchor="end" font-weight="400">Without kindly</text>
+<path d="M132 34h115.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-115.3z" fill="#6e7681"/>
+<text x="259.3" y="49" fill="#efefef" font-weight="400">27%</text>
+<text x="120" y="77" fill="#efefef" text-anchor="end" font-weight="600">With kindly</text>
+<path d="M132 62h181.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-181.5z" fill="#338ced"/>
+<text x="325.5" y="77" fill="#efefef" font-weight="600">42%</text>
+<path d="M131.5 30v56" stroke="#3d444d"/>
+<text x="0" y="130" fill="#efefef" font-size="17" font-weight="600">Corrected mistakes that came back<tspan dx="10" fill="#9c9c9c" font-size="14" font-weight="400">lower is better</tspan></text>
+<text x="120" y="161" fill="#efefef" text-anchor="end" font-weight="400">Without kindly</text>
+<path d="M132 146h370.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-370.0z" fill="#6e7681"/>
+<text x="514.0" y="161" fill="#efefef" font-weight="400">85%</text>
+<text x="120" y="189" fill="#efefef" text-anchor="end" font-weight="600">With kindly</text>
+<path d="M132 174h40.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-40.0z" fill="#338ced"/>
+<text x="184.0" y="189" fill="#efefef" font-weight="600">10%</text>
+<path d="M131.5 142v56" stroke="#3d444d"/>
+</svg>
