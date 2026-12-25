@@ -71,7 +71,7 @@ func TestHelpAndVersion(t *testing.T) {
 func kindly(t *testing.T, args ...string) (string, error) {
 	t.Helper()
 	var out strings.Builder
-	err := run(context.Background(), &out, args)
+	err := run(context.Background(), terminal{in: strings.NewReader(""), out: &out}, args)
 	return out.String(), err
 }
 

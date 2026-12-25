@@ -1,4 +1,4 @@
-// Package harness holds the two texts that are kindly's effect on an AI. It is importable on purpose, so other tools
+// Package harness holds the texts that are kindly's effect on an AI. It is importable on purpose, so other tools
 // can use the same words.
 package harness
 
@@ -14,3 +14,13 @@ var Review string
 //
 //go:embed instructions.md
 var Instructions string
+
+// TryReview goes between the brief and a change that kindly try has reviewed again.
+//
+//go:embed try-review.md
+var TryReview string
+
+// TryJudge asks which of those comments say what a reviewer said.
+//
+//go:embed try-judge.md
+var TryJudge string

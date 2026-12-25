@@ -6,11 +6,20 @@
 |---|---|
 | `kindly review` | Print the brief for the AI that reviews your change. Works in any git repository, without setup |
 | `kindly init` | Add kindly's section to the instructions your agents read. Run it again to update the section |
+| `kindly try` | See what kindly would have caught in your project, before you add it |
 | `kindly version` | Print the version |
 
 You rarely type the first one: the section tells your agents to run it before they open a pull request, and when you ask for a review.
 
 A change starts where your branch left the default branch. `kindly review --base <commit or branch>` compares with something else.
+
+## Try it on your own pull requests
+
+`kindly try` takes the 10 newest pull requests that people reviewed on GitHub, and has your agent review them again with kindly's brief, as they were when the reviewer commented. It shows what your reviewers asked for that the agent caught, what it missed, and how many comments it made that nobody else did.
+
+It needs [`gh`](https://cli.github.com), and Claude Code or Codex. It asks which one to use when you have both, and again before it starts: two sessions for each pull request, on your account. `--agent`, `--pulls`, `--model` and `--yes` answer the questions up front, and `--json` gives everything it found.
+
+It changes nothing in your project and posts nothing. The agent can only read, in a copy without history, and settings or hooks in a pull request are left out.
 
 ## What `init` writes
 

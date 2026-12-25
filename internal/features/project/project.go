@@ -66,13 +66,7 @@ func Init(dir, instructions string) ([]File, error) {
 
 // targets are the instruction files the repository has, without those that link to or import another one.
 func targets(top string) []string {
-	var existing []string
-	for _, path := range instructionFiles {
-		path, ok := find(top, path)
-		if ok && !contains(top, existing, path) {
-			existing = append(existing, path)
-		}
-	}
+	existing := Instructions(top)
 	var own []string
 	for _, path := range existing {
 		if !importsAny(top, path, existing) {
@@ -130,6 +124,17 @@ func importsAny(top, path string, others []string) bool {
 		}
 	}
 	return false
+}
+
+// Instructions are the instruction files the repository at top has, by their paths, each once where one links to another.
+func Instructions(top string) []string {
+	var existing []string
+	for _, path := range instructionFiles {
+		if path, ok := find(top, path); ok && !contains(top, existing, path) {
+			existing = append(existing, path)
+		}
+	}
+	return existing
 }
 
 // writeSection puts the instructions between kindly's markers in the file, or at its end when it has none.

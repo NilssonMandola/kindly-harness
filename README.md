@@ -20,6 +20,8 @@ kindly init    # in your project
 
 Commit the section this adds to your `AGENTS.md` or `CLAUDE.md`, and you are done. No hooks, no account, no tracking.
 
+Not sure yet? `kindly try` has your agent review your project's last 10 reviewed pull requests again, and shows what it would have caught and missed. That starts sessions on your account, about $2 to $4 at API prices, so it asks first.
+
 ## What changes
 
 **Before a pull request,** your agent runs `kindly review`, which prints [129 words](harness/review.md) on what a maintainer looks for.

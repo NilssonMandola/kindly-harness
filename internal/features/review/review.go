@@ -1,4 +1,4 @@
-// Package review finds out what an AI has to know before it reviews a change. kindly calls no model; whoever asked
+// Package review finds out what an AI has to know before it reviews a change. It calls no model; whoever asked
 // for the brief does the reading.
 package review
 
@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"os/exec"
 	"strings"
+
+	"github.com/NilssonMandola/kindly-harness/harness"
 )
 
 // Brief is what to know before reviewing a change.
@@ -16,6 +18,15 @@ type Brief struct {
 	Base string
 	// Untracked are the new files git does not track yet, which its diff leaves out.
 	Untracked []string
+}
+
+// String is the brief in words, as kindly review prints it.
+func (b Brief) String() string {
+	untracked := ""
+	if len(b.Untracked) > 0 {
+		untracked = ", without these new files: " + strings.Join(b.Untracked, ", ")
+	}
+	return strings.NewReplacer("{base}", b.Base[:min(12, len(b.Base))], "{untracked}", untracked).Replace(harness.Review)
 }
 
 // ErrNothingChanged means there is nothing to review.

@@ -110,6 +110,21 @@ The difference is 57 to 92 points (95% interval from drawing the corrections aga
 - Claude Code's memory kept none of the corrections in these sessions. It may in others, but only for the person it belongs to.
 - We compared the verdicts on 10 of the 20 sessions with kindly, and 45 of the earlier ones, with the code. All were right.
 
+# Can you believe what `kindly try` shows?
+
+Your own agent decides there what counts as caught, so it could flatter kindly. We ran the command on 35 pull requests of 5 projects it was not built on (Pydantic, Vite, Cargo, Terraform, Django), with a smaller model. A larger one then compared every comment again, without knowing what the command had said.
+
+| | Shown | The check agrees | The mark, set before the run |
+|---|---|---|---|
+| Caught | 16 | 16 | at least 85% |
+| Missed | 26 | 24 | at least 90% |
+| Pull requests skipped | 0 of 35 | | at most 5% |
+
+- It left out 19 comments because they ask for no change. The larger model agreed on all 19. We looked at this after the run, so it had no mark.
+- Caught were 16 of 42 requests, or 38%, near the 42% of the test above. The agent also made 222 comments that no reviewer made, about 6 per pull request. Nobody checked whether those are right.
+- Both checks are by models. With 16 catches, the true share could be as low as about 80%.
+- It cost $0.21 per pull request here, and $0.41 on four large ones. Codex ran, but was not checked. Every verdict is in [try.json](results/try.json).
+
 # What we tried and dropped
 
 Each of these was in kindly until its measurement came in.
@@ -141,6 +156,9 @@ python3 eval/own.py report cli/cli rails/rails
 
 WRITER=<model> JUDGE=<model> BUDGET=20 python3 eval/corrections.py run cli/cli rails/rails
 python3 eval/corrections.py report cli/cli rails/rails
+
+MODEL=<model> JUDGE=<model> python3 eval/try.py run results.json cli/cli rails/rails
+python3 eval/try.py report results.json
 ```
 
 `python3 eval/chart.py` draws the chart in the README from `results/`.

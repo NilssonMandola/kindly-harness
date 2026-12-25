@@ -1,0 +1,474 @@
+[
+ {
+  "repo": "pydantic/pydantic",
+  "pulls": [
+   {
+    "number": 14543,
+    "others": 1,
+    "cost": 0.087,
+    "requests": [
+     {
+      "url": "https://github.com/pydantic/pydantic/pull/14543#discussion_r4917679552",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 14429,
+    "others": 3,
+    "cost": 0.069,
+    "requests": [
+     {
+      "url": "https://github.com/pydantic/pydantic/pull/14429#discussion_r4731745613",
+      "caught": false,
+      "check": true
+     },
+     {
+      "url": "https://github.com/pydantic/pydantic/pull/14429#discussion_r4731744983",
+      "caught": false,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 14340,
+    "others": 6,
+    "cost": 0.132,
+    "requests": []
+   },
+   {
+    "number": 14339,
+    "others": 5,
+    "cost": 0.163,
+    "requests": [
+     {
+      "url": "https://github.com/pydantic/pydantic/pull/14339#discussion_r4678089220",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 13875,
+    "others": 7,
+    "cost": 0.164,
+    "requests": [
+     {
+      "url": "https://github.com/pydantic/pydantic/pull/13875#discussion_r4566081469",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 14250,
+    "others": 6,
+    "cost": 0.379,
+    "requests": [
+     {
+      "url": "https://github.com/pydantic/pydantic/pull/14250#discussion_r4500745663",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 14123,
+    "others": 10,
+    "cost": 0.469,
+    "requests": [
+     {
+      "url": "https://github.com/pydantic/pydantic/pull/14123#discussion_r4585398308",
+      "caught": false,
+      "check": false
+     },
+     {
+      "url": "https://github.com/pydantic/pydantic/pull/14123#discussion_r4585356853",
+      "caught": false,
+      "check": false
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "vitejs/vite",
+  "pulls": [
+   {
+    "number": 24278,
+    "others": 4,
+    "cost": 0.154,
+    "requests": [
+     {
+      "url": "https://github.com/vitejs/vite/pull/24278#discussion_r5030475267",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 24593,
+    "others": 4,
+    "cost": 0.122,
+    "requests": [
+     {
+      "url": "https://github.com/vitejs/vite/pull/24593#discussion_r5045260534",
+      "caught": true,
+      "check": true
+     },
+     {
+      "url": "https://github.com/vitejs/vite/pull/24593#discussion_r5045214213",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 24595,
+    "others": 8,
+    "cost": 0.146,
+    "requests": []
+   },
+   {
+    "number": 20526,
+    "others": 10,
+    "cost": 0.264,
+    "requests": [
+     {
+      "url": "https://github.com/vitejs/vite/pull/20526#discussion_r5030408739",
+      "caught": false,
+      "check": false
+     },
+     {
+      "url": "https://github.com/vitejs/vite/pull/20526#discussion_r5030396461",
+      "caught": false,
+      "check": false
+     },
+     {
+      "url": "https://github.com/vitejs/vite/pull/20526#discussion_r5030350932",
+      "caught": false,
+      "check": false
+     },
+     {
+      "url": "https://github.com/vitejs/vite/pull/20526#discussion_r5030302931",
+      "caught": false,
+      "check": false
+     },
+     {
+      "url": "https://github.com/vitejs/vite/pull/20526#discussion_r5030288931",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 23932,
+    "others": 7,
+    "cost": 0.132,
+    "requests": [
+     {
+      "url": "https://github.com/vitejs/vite/pull/23932#discussion_r5029158566",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 24555,
+    "others": 6,
+    "cost": 0.102,
+    "requests": [
+     {
+      "url": "https://github.com/vitejs/vite/pull/24555#discussion_r5013221135",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 24470,
+    "others": 9,
+    "cost": 0.606,
+    "requests": [
+     {
+      "url": "https://github.com/vitejs/vite/pull/24470#discussion_r4993124854",
+      "caught": false,
+      "check": false
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "hashicorp/terraform",
+  "pulls": [
+   {
+    "number": 39607,
+    "others": 0,
+    "cost": 0.096,
+    "requests": []
+   },
+   {
+    "number": 39585,
+    "others": 3,
+    "cost": 0.33,
+    "requests": []
+   },
+   {
+    "number": 39574,
+    "others": 8,
+    "cost": 0.239,
+    "requests": [
+     {
+      "url": "https://github.com/hashicorp/terraform/pull/39574#discussion_r4719790200",
+      "caught": false,
+      "check": false
+     },
+     {
+      "url": "https://github.com/hashicorp/terraform/pull/39574#discussion_r4719784417",
+      "caught": false,
+      "check": false
+     },
+     {
+      "url": "https://github.com/hashicorp/terraform/pull/39574#discussion_r4719621696",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 39547,
+    "others": 10,
+    "cost": 0.265,
+    "requests": [
+     {
+      "url": "https://github.com/hashicorp/terraform/pull/39547#discussion_r4711393319",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 39514,
+    "others": 10,
+    "cost": 0.3,
+    "requests": [
+     {
+      "url": "https://github.com/hashicorp/terraform/pull/39514#discussion_r4600475948",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 39537,
+    "others": 9,
+    "cost": 0.155,
+    "requests": [
+     {
+      "url": "https://github.com/hashicorp/terraform/pull/39537#discussion_r4567783130",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 39435,
+    "others": 8,
+    "cost": 0.198,
+    "requests": []
+   }
+  ]
+ },
+ {
+  "repo": "rust-lang/cargo",
+  "pulls": [
+   {
+    "number": 17953,
+    "others": 5,
+    "cost": 0.107,
+    "requests": [
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17953#discussion_r4986090547",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 17971,
+    "others": 6,
+    "cost": 0.217,
+    "requests": [
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17971#discussion_r5042639772",
+      "caught": true,
+      "check": true
+     },
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17971#discussion_r5042622225",
+      "caught": true,
+      "check": true
+     },
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17971#discussion_r5041095530",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 17963,
+    "others": 10,
+    "cost": 0.247,
+    "requests": []
+   },
+   {
+    "number": 17919,
+    "others": 9,
+    "cost": 0.231,
+    "requests": [
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17919#discussion_r4988375653",
+      "caught": false,
+      "check": false
+     },
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17919#discussion_r4988364528",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 17941,
+    "others": 7,
+    "cost": 0.223,
+    "requests": [
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17941#discussion_r4978292742",
+      "caught": true,
+      "check": true
+     },
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17941#discussion_r4978282406",
+      "caught": false,
+      "check": false
+     },
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17941#discussion_r4978184845",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 17926,
+    "others": 5,
+    "cost": 0.093,
+    "requests": [
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17926#discussion_r4945748798",
+      "caught": true,
+      "check": true
+     },
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17926#discussion_r4940320507",
+      "caught": false,
+      "check": false
+     }
+    ]
+   },
+   {
+    "number": 17897,
+    "others": 7,
+    "cost": 0.429,
+    "requests": [
+     {
+      "url": "https://github.com/rust-lang/cargo/pull/17897#discussion_r4948499344",
+      "caught": false,
+      "check": false
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "django/django",
+  "pulls": [
+   {
+    "number": 22493,
+    "others": 5,
+    "cost": 0.121,
+    "requests": [
+     {
+      "url": "https://github.com/django/django/pull/22493#discussion_r5033775825",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 22518,
+    "others": 7,
+    "cost": 0.173,
+    "requests": [
+     {
+      "url": "https://github.com/django/django/pull/22518#discussion_r5040817893",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 22519,
+    "others": 8,
+    "cost": 0.182,
+    "requests": [
+     {
+      "url": "https://github.com/django/django/pull/22519#discussion_r5013787499",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 22489,
+    "others": 7,
+    "cost": 0.203,
+    "requests": []
+   },
+   {
+    "number": 22514,
+    "others": 4,
+    "cost": 0.138,
+    "requests": []
+   },
+   {
+    "number": 22522,
+    "others": 4,
+    "cost": 0.13,
+    "requests": [
+     {
+      "url": "https://github.com/django/django/pull/22522#discussion_r5031005145",
+      "caught": true,
+      "check": true
+     }
+    ]
+   },
+   {
+    "number": 22510,
+    "others": 4,
+    "cost": 0.234,
+    "requests": [
+     {
+      "url": "https://github.com/django/django/pull/22510#discussion_r5031005139",
+      "caught": true,
+      "check": true
+     }
+    ]
+   }
+  ]
+ }
+]

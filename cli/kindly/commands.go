@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"io"
 	"runtime/debug"
@@ -21,33 +20,54 @@ usage:
                       print a brief for the AI that reviews your change: what a maintainer would look for
   kindly init [dir]   tell the project's coding agents to run kindly review and to write corrections down, in the
                       instruction file they read; run it again to update that section
+  kindly try [--agent <name>] [--model <name>] [--pulls <number>] [--yes] [--json] [dir]
+                      see what kindly would have caught in this project: your agent reviews its latest pull requests
+                      again, next to what the reviewers asked for; needs gh, and asks before it starts the agent
   kindly version
 
 --base is where the change starts; without it, where the branch left the default branch.
+--agent is claude or codex; without it, kindly asks when both are installed. --yes starts without asking.
 `
 
+// terminal is where kindly prints, and asks if somebody is there to answer.
+type terminal struct {
+	in      io.Reader
+	out     io.Writer
+	answers bool
+}
+
+// options are what a command line says besides the command.
+type options struct {
+	dir, base, agent, model string
+	pulls                   string
+	yes, json               bool
+}
+
 // run carries out the command in args.
-func run(ctx context.Context, w io.Writer, args []string) error {
+func run(ctx context.Context, t terminal, args []string) error {
+	w := t.out
 	if len(args) == 0 || args[0] == "help" || slices.Contains(args, "--help") || slices.Contains(args, "-h") {
 		_, err := fmt.Fprint(w, usage)
 		return err
 	}
 	command := args[0]
-	dir, base, err := parse(command, args[1:])
+	o, err := parse(command, args[1:])
 	if err != nil {
 		return err
 	}
 	switch command {
 	case "review":
-		brief, err := review.Prepare(ctx, dir, base)
+		brief, err := review.Prepare(ctx, o.dir, o.base)
 		if err != nil {
 			return err
 		}
-		printBrief(w, brief)
+		fmt.Fprint(w, brief)
 	case "init":
-		files, err := project.Init(dir, harness.Instructions)
+		files, err := project.Init(o.dir, harness.Instructions)
 		printFiles(w, files)
 		return err
+	case "try":
+		return runTry(ctx, t, o)
 	case "version", "--version":
 		fmt.Fprintln(w, currentVersion())
 	default:
@@ -56,31 +76,32 @@ func run(ctx context.Context, w io.Writer, args []string) error {
 	return nil
 }
 
-func parse(command string, args []string) (dir, base string, err error) {
-	dir = "."
+func parse(command string, args []string) (options, error) {
+	o := options{dir: "."}
+	values, switches := map[string]*string{}, map[string]*bool{}
+	switch command {
+	case "review":
+		values["--base"] = &o.base
+	case "try":
+		values["--agent"], values["--model"], values["--pulls"] = &o.agent, &o.model, &o.pulls
+		switches["--yes"], switches["--json"] = &o.yes, &o.json
+	}
+	needs := map[string]string{"--base": "a commit", "--agent": "a name", "--model": "a name", "--pulls": "a number"}
 	for i := 0; i < len(args); i++ {
-		switch {
-		case args[i] == "--base" && command == "review":
+		if value := values[args[i]]; value != nil {
 			if i++; i == len(args) {
-				return "", "", errors.New("--base needs a commit")
+				return o, fmt.Errorf("%s needs %s", args[i-1], needs[args[i-1]])
 			}
-			base = args[i]
-		case strings.HasPrefix(args[i], "-"):
-			return "", "", fmt.Errorf("unknown option %s for kindly %s", args[i], command)
-		default:
-			dir = args[i]
+			*value = args[i]
+		} else if on := switches[args[i]]; on != nil {
+			*on = true
+		} else if strings.HasPrefix(args[i], "-") {
+			return o, fmt.Errorf("unknown option %s for kindly %s", args[i], command)
+		} else {
+			o.dir = args[i]
 		}
 	}
-	return dir, base, nil
-}
-
-// printBrief prints what an AI needs to review the change.
-func printBrief(w io.Writer, b review.Brief) {
-	untracked := ""
-	if len(b.Untracked) > 0 {
-		untracked = ", without these new files: " + strings.Join(b.Untracked, ", ")
-	}
-	fmt.Fprint(w, strings.NewReplacer("{base}", b.Base[:min(12, len(b.Base))], "{untracked}", untracked).Replace(harness.Review))
+	return o, nil
 }
 
 func printFiles(w io.Writer, files []project.File) {

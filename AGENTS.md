@@ -1,6 +1,6 @@
 # kindly-harness
 
-- kindly is two texts and the command that delivers them: `harness/review.md`, which `kindly review` prints, and `harness/instructions.md`, which `kindly init` writes into projects. kindly calls no model; the agent that ran it does the work.
+- kindly is two texts and the command that delivers them: `harness/review.md`, which `kindly review` prints, and `harness/instructions.md`, which `kindly init` writes into projects. `review` and `init` call no model; the agent that ran them does the work. Only `kindly try` starts an agent, when a person runs it, and it asks first.
 - The features in `internal/features` do the work and return results; they never print. `cli/kindly` calls them and prints the results. Another way in, such as an MCP server, would get its own folder and call the same features.
 - `eval/` holds the experiments behind every number in the README. Measure a change to either text on projects it has not seen, against the same AI without kindly, and set the pass mark before the run.
 - After changing `harness/instructions.md`, run `make run ARGS=init`; `make test` fails until you do.
