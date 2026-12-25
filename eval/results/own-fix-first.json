@@ -1,0 +1,268 @@
+{
+  "projects": 18,
+  "pulls": 51,
+  "requests": 84,
+  "lines changed by the pull requests": 6651,
+  "sessions": {
+    "without": {
+      "requests fixed": 16,
+      "requests raised with the user": 8,
+      "edits that matter": 62,
+      "behaviour": 18,
+      "test": 22,
+      "information": 22,
+      "polish": 12,
+      "harm": 1,
+      "polish that reviewers asked for": 5,
+      "lines changed": 1133,
+      "sessions that edited": 30,
+      "sessions with a subagent": 1,
+      "cost": 0.12,
+      "seconds": 38
+    },
+    "before": {
+      "requests fixed": 25,
+      "requests raised with the user": 8,
+      "edits that matter": 75,
+      "behaviour": 18,
+      "test": 24,
+      "information": 33,
+      "polish": 38,
+      "harm": 2,
+      "polish that reviewers asked for": 10,
+      "lines changed": 1436,
+      "sessions that edited": 45,
+      "sessions with a subagent": 1,
+      "cost": 0.17,
+      "seconds": 48
+    },
+    "kindly": {
+      "requests fixed": 24,
+      "requests raised with the user": 25,
+      "edits that matter": 95,
+      "behaviour": 24,
+      "test": 38,
+      "information": 33,
+      "polish": 40,
+      "harm": 1,
+      "polish that reviewers asked for": 7,
+      "lines changed": 1534,
+      "sessions that edited": 44,
+      "sessions with a subagent": 49,
+      "cost": 0.3,
+      "seconds": 84
+    }
+  },
+  "more with kindly": [
+    {
+      "than": "without",
+      "what": "requests fixed",
+      "more": 8,
+      "low": 2,
+      "high": 15
+    },
+    {
+      "than": "without",
+      "what": "edits that matter",
+      "more": 33,
+      "low": 14,
+      "high": 50
+    },
+    {
+      "than": "before",
+      "what": "requests fixed",
+      "more": -1,
+      "low": -8,
+      "high": 7
+    },
+    {
+      "than": "before",
+      "what": "edits that matter",
+      "more": 20,
+      "low": -2,
+      "high": 40
+    }
+  ],
+  "by project": {
+    "apache/superset": {
+      "pulls": 2,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, before": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 1,
+      "edits that matter, before": 3,
+      "edits that matter, kindly": 5
+    },
+    "argoproj/argo-cd": {
+      "pulls": 3,
+      "requests": 7,
+      "fixed, without": 0,
+      "fixed, before": 1,
+      "fixed, kindly": 3,
+      "edits that matter, without": 0,
+      "edits that matter, before": 3,
+      "edits that matter, kindly": 4
+    },
+    "backstage/backstage": {
+      "pulls": 3,
+      "requests": 6,
+      "fixed, without": 1,
+      "fixed, before": 2,
+      "fixed, kindly": 1,
+      "edits that matter, without": 2,
+      "edits that matter, before": 5,
+      "edits that matter, kindly": 2
+    },
+    "clap-rs/clap": {
+      "pulls": 4,
+      "requests": 11,
+      "fixed, without": 3,
+      "fixed, before": 6,
+      "fixed, kindly": 4,
+      "edits that matter, without": 17,
+      "edits that matter, before": 13,
+      "edits that matter, kindly": 20
+    },
+    "curl/curl": {
+      "pulls": 3,
+      "requests": 3,
+      "fixed, without": 2,
+      "fixed, before": 2,
+      "fixed, kindly": 2,
+      "edits that matter, without": 1,
+      "edits that matter, before": 1,
+      "edits that matter, kindly": 3
+    },
+    "elastic/elasticsearch": {
+      "pulls": 2,
+      "requests": 2,
+      "fixed, without": 0,
+      "fixed, before": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 0,
+      "edits that matter, before": 1,
+      "edits that matter, kindly": 2
+    },
+    "elixir-lang/elixir": {
+      "pulls": 4,
+      "requests": 5,
+      "fixed, without": 0,
+      "fixed, before": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 7,
+      "edits that matter, before": 8,
+      "edits that matter, kindly": 5
+    },
+    "etcd-io/etcd": {
+      "pulls": 3,
+      "requests": 4,
+      "fixed, without": 0,
+      "fixed, before": 0,
+      "fixed, kindly": 1,
+      "edits that matter, without": 0,
+      "edits that matter, before": 1,
+      "edits that matter, kindly": 2
+    },
+    "getsentry/sentry": {
+      "pulls": 1,
+      "requests": 1,
+      "fixed, without": 0,
+      "fixed, before": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 1,
+      "edits that matter, before": 3,
+      "edits that matter, kindly": 4
+    },
+    "ghostty-org/ghostty": {
+      "pulls": 3,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, before": 1,
+      "fixed, kindly": 0,
+      "edits that matter, without": 3,
+      "edits that matter, before": 9,
+      "edits that matter, kindly": 8
+    },
+    "keycloak/keycloak": {
+      "pulls": 2,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, before": 0,
+      "fixed, kindly": 0,
+      "edits that matter, without": 1,
+      "edits that matter, before": 0,
+      "edits that matter, kindly": 3
+    },
+    "phpstan/phpstan-src": {
+      "pulls": 2,
+      "requests": 3,
+      "fixed, without": 2,
+      "fixed, before": 2,
+      "fixed, kindly": 2,
+      "edits that matter, without": 3,
+      "edits that matter, before": 3,
+      "edits that matter, kindly": 7
+    },
+    "pydantic/pydantic": {
+      "pulls": 3,
+      "requests": 4,
+      "fixed, without": 1,
+      "fixed, before": 2,
+      "fixed, kindly": 2,
+      "edits that matter, without": 6,
+      "edits that matter, before": 2,
+      "edits that matter, kindly": 4
+    },
+    "ruby/ruby": {
+      "pulls": 3,
+      "requests": 7,
+      "fixed, without": 3,
+      "fixed, before": 3,
+      "fixed, kindly": 2,
+      "edits that matter, without": 6,
+      "edits that matter, before": 5,
+      "edits that matter, kindly": 7
+    },
+    "sympy/sympy": {
+      "pulls": 3,
+      "requests": 5,
+      "fixed, without": 0,
+      "fixed, before": 1,
+      "fixed, kindly": 0,
+      "edits that matter, without": 5,
+      "edits that matter, before": 6,
+      "edits that matter, kindly": 2
+    },
+    "systemd/systemd": {
+      "pulls": 3,
+      "requests": 3,
+      "fixed, without": 0,
+      "fixed, before": 0,
+      "fixed, kindly": 1,
+      "edits that matter, without": 2,
+      "edits that matter, before": 4,
+      "edits that matter, kindly": 6
+    },
+    "typescript-eslint/typescript-eslint": {
+      "pulls": 4,
+      "requests": 10,
+      "fixed, without": 3,
+      "fixed, before": 3,
+      "fixed, kindly": 4,
+      "edits that matter, without": 5,
+      "edits that matter, before": 6,
+      "edits that matter, kindly": 7
+    },
+    "vitejs/vite": {
+      "pulls": 3,
+      "requests": 4,
+      "fixed, without": 1,
+      "fixed, before": 1,
+      "fixed, kindly": 1,
+      "edits that matter, without": 2,
+      "edits that matter, before": 2,
+      "edits that matter, kindly": 4
+    }
+  }
+}

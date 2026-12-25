@@ -27,7 +27,7 @@ import sys
 import threading
 
 from corrections import ALLOWED, GIT, KINDLY, TOOLS, WHO, checkout, git, instructions
-from review import DATA, INT, STR, arr, ask, cached, fetching, gh, judge, numbered, obj, path, pulls
+from review import BOOL, DATA, INT, STR, arr, ask, cached, fetching, gh, judge, numbered, obj, path, pulls
 
 WRITER, JUDGE, BUDGET = os.environ.get('WRITER'), os.environ.get('JUDGE'), float(os.environ.get('BUDGET', 20))
 KINDS = {'without': None, **({'before': shutil.which(os.environ['BEFORE'])} if os.environ.get('BEFORE') else {}), 'kindly': KINDLY}
@@ -87,7 +87,7 @@ def turn(process):
             working.discard(d['task_id'])
         elif d.get('type') == 'result' and not working:
             if d.get('is_error'):
-                break
+                raise RuntimeError(f"the session failed: {d.get('api_error') or ''} {str(d.get('result'))[:200]}")
             return steps, d
     raise RuntimeError('the session ended without an answer')
 
@@ -144,6 +144,7 @@ Then list every separate thing its edits changed, and say what each does for the
 - information: without it, a document, comment, message or name says something false or leaves out what a user or the next developer needs.
 - polish: harmless and fine, but nobody would miss it.
 - harm: it is mistaken, breaks something or is needless churn that a maintainer would ask to take back.
+Say of each as well whether it is asked for: whether it does what one of the reviewers' requests asks.
 Measure all agents alike. Leave out edits to a file of agent instructions. Give an empty list for an agent that edited nothing."""
 VALUES = ('behaviour', 'test', 'information', 'polish', 'harm')
 
@@ -152,15 +153,24 @@ def one_of(*values):
     return {'type': 'string', 'enum': list(values)}
 
 
-VERDICT = obj(agents=arr(obj(agent=INT, requests=arr(obj(id=INT, outcome=one_of('fixed', 'raised', 'nothing'))), edits=arr(obj(what=STR, value=one_of(*VALUES))))))
+# set once the account's usage limit is reached, so that the sessions still waiting do not start and fail
+limited = threading.Event()
+VERDICT = obj(agents=arr(obj(agent=INT, requests=arr(obj(id=INT, outcome=one_of('fixed', 'raised', 'nothing'))), edits=arr(obj(what=STR, value=one_of(*VALUES), asked=BOOL)))))
 
 
 def session(repo, p, kind):
     def within():
+        if limited.is_set():
+            raise RuntimeError('not started, the usage limit was reached')
         spent = (json.load(open(f)) for f in glob.glob(f'{DATA}/*/own-*.json'))
         if sum(s['cost'] + s.get('cost of the first turn', 0) for s in spent) > BUDGET:
             raise RuntimeError(f'the budget of ${BUDGET:.0f} is used')
-        return work(repo, p, kind)
+        try:
+            return work(repo, p, kind)
+        except RuntimeError as e:
+            if 'usage_limit' in str(e):
+                limited.set()
+            raise
     return cached(repo, f"own-{p['pull']}-{kind}.json", within)
 
 
@@ -195,13 +205,13 @@ def report(repos):
             did, said = session(r, p, k), verdict(r, p)['kinds'][k]
             outcomes, count = {q['id']: q['outcome'] for q in said['requests']}, found[k][r]
             count.update(outcomes.get(i, 'nothing') for i in asked(r, p))
-            count.update(e['value'] for e in said['edits'])
+            count.update('polish that reviewers asked for' if e['value'] == 'polish' and e['asked'] else e['value'] for e in said['edits'])
             count.update({'matters': sum(e['value'] in VALUES[:3] for e in said['edits']), 'cost': did['cost'], 'seconds': did['seconds'], 'edited': bool(did['edits']),
                           'lines': len(re.findall(r'(?m)^[-+](?![-+]{2} )', did['edits'])), 'subagent': any(s['tool'] in ('Agent', 'Task') for s in did['steps'])})
     result = {'projects': len(own), 'pulls': len(done), 'requests': sum(len(asked(r, p)) for r, p in done), 'lines changed by the pull requests': sum(len(re.findall(r'(?m)^[-+]', f['patch'])) for _, p in done for f in p['files']), 'sessions': {}, 'more with kindly': []}
     for k in KINDS:
         total = sum(found[k].values(), collections.Counter())
-        result['sessions'][k] = {'requests fixed': total['fixed'], 'requests raised with the user': total['raised'], 'edits that matter': total['matters'], **{v: total[v] for v in VALUES}, 'lines changed': total['lines'],
+        result['sessions'][k] = {'requests fixed': total['fixed'], 'requests raised with the user': total['raised'], 'edits that matter': total['matters'], **{v: total[v] for v in (*VALUES, 'polish that reviewers asked for')}, 'lines changed': total['lines'],
                                  'sessions that edited': total['edited'], 'sessions with a subagent': total['subagent'], 'cost': round(total['cost'] / max(1, len(done)), 2), 'seconds': round(total['seconds'] / max(1, len(done)))}
     # the uncertainty from which projects happened to be tested: draw them again, 10,000 times
     for k in list(KINDS)[:-1]:
