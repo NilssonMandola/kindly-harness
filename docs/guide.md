@@ -46,14 +46,24 @@ Have your AI reviewer run `kindly review --base <commit>` first, with the commit
 
 To hear less, keep only the comments with a likelihood of 30 or more. In [our test](../eval/README.md#the-likelihoods-are-worth-reading) that left 3.0 comments per pull request instead of 5.9. They caught 51 of 166 requests instead of 70, and an ordinary review 45.
 
-## Install without Go
+## Install
 
-The [releases](https://github.com/NilssonMandola/kindly-harness/releases) have builds for macOS, Linux and Windows, with checksums and build provenance.
+On macOS and Linux:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/NilssonMandola/kindly-harness/main/install.sh | sh
+```
+
+[The script](../install.sh) downloads the latest release, compares it with its checksum and puts `kindly` in `~/.local/bin`, without sudo. `KINDLY_DIR` and `KINDLY_VERSION` choose another folder or version: `curl … | KINDLY_VERSION=0.1.0 sh`.
+
+With Go: `go install github.com/NilssonMandola/kindly-harness/cli/kindly@latest`.
+
+On Windows, or by hand: the [releases](https://github.com/NilssonMandola/kindly-harness/releases) have builds for every system, with checksums and build provenance.
 
 ## Update
 
-Nothing breaks if you never do. A release changes what kindly says only when it measured better. Install it again, and run `kindly init` when the release notes mention the section.
+Run the install line again. Nothing breaks if you never do: a release changes what kindly says only when it measured better. Run `kindly init` again when the release notes mention the section.
 
 ## Remove
 
-Delete the section. There is nothing else.
+Delete the section, and the `kindly` file. There is nothing else.
