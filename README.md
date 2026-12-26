@@ -20,7 +20,7 @@ kindly init    # in your project
 
 Commit the section this adds to your `AGENTS.md` or `CLAUDE.md`, and you are done. No hooks, no account, no tracking. [Windows, Go and other ways to install](docs/guide.md#install)
 
-Not sure yet? `kindly try` shows what your agent would have caught in your last 10 reviewed pull requests. It needs [`gh`](https://cli.github.com), costs about $2 to $4 at API prices, and asks before it starts.
+Not sure yet? `kindly try` shows what your agent would have caught in your last 10 reviewed pull requests. It runs on the subscription you already have (about $2 to $4 if you pay by API), needs [`gh`](https://cli.github.com), and asks before it starts.
 
 ## What changes
 

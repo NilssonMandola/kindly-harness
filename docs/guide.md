@@ -17,7 +17,7 @@ A change starts where your branch left the default branch. `kindly review --base
 
 `kindly try` takes the 10 newest pull requests that people reviewed on GitHub, and has your agent review them again with kindly's brief, as they were when the reviewer commented. It shows what your reviewers asked for that the agent caught, what it missed, and how many comments it made that nobody else did.
 
-It needs [`gh`](https://cli.github.com), and Claude Code or Codex. It asks which one to use when you have both, and again before it starts: two sessions for each pull request, on your account. `--agent`, `--pulls`, `--model` and `--yes` answer the questions up front, and `--json` gives everything it found.
+It needs [`gh`](https://cli.github.com), and Claude Code or Codex. It asks which one to use when you have both, and again before it starts: two sessions for each pull request, on your account. With a Claude subscription they count towards your plan's usage limits and cost nothing extra; at API prices the 10 pull requests come to about $2 to $4. `--agent`, `--pulls`, `--model` and `--yes` answer the questions up front, and `--json` gives everything it found.
 
 It changes nothing in your project and posts nothing. The agent can only read, in a copy without history, and settings or hooks in a pull request are left out.
 
