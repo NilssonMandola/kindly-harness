@@ -2,7 +2,7 @@
 
 > *Would you kindly follow the conventions?*
 
-In Rapture, Atlas steered Jack with three words. With kindly, your coding agent takes [129](harness/review.md). It reviews more like a maintainer, and learns from your corrections.
+In Rapture, Atlas steered Jack with three words: *would you kindly*. With kindly, your coding agent takes [129](harness/review.md). It reviews more like a maintainer, and learns from your corrections.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.svg">
