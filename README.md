@@ -6,7 +6,7 @@ Your coding agent, reviewing more like a maintainer and remembering your correct
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.svg">
-  <img src="docs/results-light.svg" width="640" alt="Reviewer requests the AI caught: 27% without kindly, 42% with kindly. Corrected mistakes that came back: 85% without kindly, 10% with kindly.">
+  <img src="docs/results-light.svg" width="640" alt="56% more reviewer requests caught. Share of the changes reviewers asked for that the AI found: 27% without kindly, 42% with kindly. Corrected mistakes come back 8.5 times as often without kindly. Share of new sessions that made the corrected mistake again: 85% without kindly, 10% with kindly.">
 </picture>
 
 <sub>The same AI on real open source code: 166 requests in 14 projects, 20 corrections in 9. [How we measured](eval/README.md)</sub>
