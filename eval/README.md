@@ -9,7 +9,7 @@ Three experiments answer that for public repositories, in a way that could prove
 | Reviews catch 56% more of what reviewers ask for | 70 instead of 45 of 166, in 84 pull requests of 14 projects | The likely range is 28% to 119%, and it makes more comments: 5.9 instead of 3.4 |
 | Twice as many catches for the money | 4.5 instead of 2.1 for every dollar at API prices | $0.18 instead of $0.25 per pull request |
 | Twice as many pull requests where the AI caught everything | 22 instead of 11 of 75 | Counted afterwards, not a measure we chose before the test |
-| Agents fix more of what reviewers would ask for before anybody reviews | 13 instead of 8 of 53 requests, in 30 pull requests of 12 projects | The likely range is 1 to 10 more. They also change more lines, 913 instead of 391 |
+| Agents fix more of what reviewers would ask for before anybody reviews | 38 instead of 24 of 137 requests, in 81 pull requests of 30 projects | The likely range is 7 to 22 more. They also change more lines, 2,349 instead of 1,524 |
 | Agents write corrections down without being asked | 20 of 20, and 0 of 20 without kindly | One session each |
 | A corrected mistake rarely comes back | 2 of 20 new sessions (10%) instead of 51 of 60 (85%) | For mistakes the AI makes by itself, in tasks that invite them |
 | No clutter | 0 of 10 comments about one place left a line | |
@@ -59,6 +59,25 @@ The brief asks for a likelihood from 0 to 100 with every comment. We looked at t
 | 30 and over | 3.0 | 83% | 51 |
 | 45 and over | 1.0 | 94% | 37 |
 | All of the ordinary review | 3.4 | 70% | 45 |
+
+## Is what it says true?
+
+"Right" above mixes two questions: whether a comment is true, and whether a model thinks it worth changing. So we had the larger model sort all 781 comments of both reviews, with the whole change in view and without knowing which review they came from.
+
+| Comments per pull request | Ordinary review | With kindly |
+|---|---|---|
+| Useful | 1.95 | 1.83 |
+| True, but small | 0.92 | 2.56 |
+| Taste | 0.01 | 0.88 |
+| False | 0.02 | 0.05 |
+| Cannot be told from the change alone | 0.52 | 0.55 |
+
+- **About 1 in 100 was false in both**: 4 of 493 with kindly, 2 of 288 without. About 1 in 10 could not be checked from the change.
+- **What kindly adds is mostly small things and taste, by this model's measure.** Reviewers ask for those too: of the comments that match a reviewer's request, the model called only 54% useful. So we count what reviewers asked for, and not what a model finds important.
+- **It does not show that kindly finds more serious problems.** Do not claim that.
+- The model disagreed with its earlier verdicts often: it called 71% of the ordinary review's "right" comments useful, and 48% of kindly's. Read the "right" columns with that in mind.
+
+Every comment's group is in [sorted.json](results/sorted.json).
 
 # The own change: what does an agent fix before anybody reviews?
 
@@ -156,6 +175,8 @@ python3 eval/own.py report cli/cli rails/rails
 
 WRITER=<model> JUDGE=<model> BUDGET=20 python3 eval/corrections.py run cli/cli rails/rails
 python3 eval/corrections.py report cli/cli rails/rails
+
+JUDGE=<model> python3 eval/sort.py sorted.json cli/cli rails/rails    # after review.py
 
 MODEL=<model> JUDGE=<model> python3 eval/try.py run results.json cli/cli rails/rails
 python3 eval/try.py report results.json

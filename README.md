@@ -20,7 +20,7 @@ kindly init    # in your project
 
 Commit the section this adds to your `AGENTS.md` or `CLAUDE.md`, and you are done. No hooks, no account, no tracking.
 
-Not sure yet? `kindly try` has your agent review your project's last 10 reviewed pull requests again, and shows what it would have caught and missed. That starts sessions on your account, about $2 to $4 at API prices, so it asks first.
+Not sure yet? `kindly try` shows what your agent would have caught in your last 10 reviewed pull requests. It needs [`gh`](https://cli.github.com), costs about $2 to $4 at API prices, and asks before it starts.
 
 ## What changes
 
@@ -39,8 +39,8 @@ The agent fixed it and, unasked, added a line to `AGENTS.md`. Then a new session
 
 ## Good to know
 
-- It says more, and more of it is wrong: 5.9 comments per pull request instead of 3.4, 59% of them right instead of 70%.
-- The 42% is for a review in a session of its own. Agents that reviewed their own change fixed 13 of 53 requests before a reviewer saw it, instead of 8, and polished more along the way.
+- It asks for more: 5.9 comments per pull request instead of 3.4. Many are small things, and so are some of the reviewers' own requests. About 1 in 100 was false, with kindly and without.
+- The 42% is for a review in a session of its own. Agents that reviewed their own change fixed 58% more of what reviewers later asked for, 38 instead of 24 of 137 requests. They also changed about half as many lines again, so there is more to read.
 - It misses more than half of what reviewers ask for. Keep your human reviewers.
 - We tested it with Claude Code, and the corrections on mistakes it makes without help.
 
