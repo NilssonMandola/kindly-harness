@@ -13,13 +13,16 @@ WIDTH, LEFT, SCALE, BAR, ROW, PANEL = 640, 132, 4.4, 20, 28, 136
 
 
 def shares():
-    """The two measures: what they come to, what the bars show, and the share without and with kindly."""
+    """The measures: what they come to, what the bars show, and the share without and with kindly."""
     def load(name):
         return json.load(open(f'{HERE}/results/{name}.json'))
-    reviews, came_back = load('review'), load('corrections')['the mistake came back']
-    caught = {r['review']: r['caught'] / reviews['asked'] for r in reviews['reviews'] if r['comments per pull request'] == 'all'}
+    def caught(name):
+        result = load(name)
+        return {r['review']: r['caught'] / result['asked'] for r in result['reviews'] if r['comments per pull request'] == 'all'}
+    smaller, larger, came_back = caught('review'), caught('review-stronger'), load('corrections')['the mistake came back']
     back = {arm: came_back[arm]['repeated'] / came_back[arm]['sessions'] for arm in ('without', 'kindly')}
-    return [(f"{caught['kindly'] / caught['plain'] - 1:.0%} more reviewer requests caught", 'Share of the changes reviewers asked for that the AI found', caught['plain'], caught['kindly']),
+    return [(f"{smaller['kindly'] / smaller['plain'] - 1:.0%} more reviewer requests caught", 'Share of the changes reviewers asked for that the AI found', smaller['plain'], smaller['kindly']),
+            (f"{larger['kindly'] / larger['plain'] - 1:.0%} more with a larger model", 'The same share, with a larger model for both reviews', larger['plain'], larger['kindly']),
             (f"Corrected mistakes come back {back['without'] / back['kindly']:.1f} times as often without kindly", 'Share of new sessions that made the corrected mistake again', back['without'], back['kindly'])]
 
 
