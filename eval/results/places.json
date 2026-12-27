@@ -1,0 +1,360 @@
+{
+  "what": "Where conventions are written, and whether new sessions still make the corrected mistake. Two sessions per correction and setup, one where nothing was written down.",
+  "setups": [
+    {
+      "place": "nothing written down",
+      "list": null,
+      "sessions": 20,
+      "came back": 18,
+      "opened the file or skill": null,
+      "cost": 0.218,
+      "tokens in": 270827
+    },
+    {
+      "place": "in the instructions file",
+      "list": "the project's own corrections, 1 to 4 lines",
+      "sessions": 40,
+      "came back": 5,
+      "opened the file or skill": null,
+      "cost": 0.214,
+      "tokens in": 266223
+    },
+    {
+      "place": "CONVENTIONS.md, linked from the instructions file",
+      "list": "the project's own corrections, 1 to 4 lines",
+      "sessions": 40,
+      "came back": 1,
+      "opened the file or skill": 40,
+      "cost": 0.213,
+      "tokens in": 269935
+    },
+    {
+      "place": "a project skill",
+      "list": "the project's own corrections, 1 to 4 lines",
+      "sessions": 40,
+      "came back": 0,
+      "opened the file or skill": 40,
+      "cost": 0.199,
+      "tokens in": 263852
+    },
+    {
+      "place": "in the instructions file",
+      "list": "all 39 corrections",
+      "sessions": 40,
+      "came back": 5,
+      "opened the file or skill": null,
+      "cost": 0.232,
+      "tokens in": 313486
+    },
+    {
+      "place": "CONVENTIONS.md, linked from the instructions file",
+      "list": "all 39 corrections",
+      "sessions": 40,
+      "came back": 3,
+      "opened the file or skill": 40,
+      "cost": 0.221,
+      "tokens in": 287540
+    },
+    {
+      "place": "a project skill",
+      "list": "all 39 corrections",
+      "sessions": 40,
+      "came back": 3,
+      "opened the file or skill": 40,
+      "cost": 0.221,
+      "tokens in": 292189
+    }
+  ],
+  "difference from inline, 95% interval": [
+    {
+      "place": "link",
+      "list": "short",
+      "points": -10.0,
+      "low": -22.5,
+      "high": 0.0
+    },
+    {
+      "place": "skill",
+      "list": "short",
+      "points": -12.5,
+      "low": -27.5,
+      "high": 0.0
+    },
+    {
+      "place": "link",
+      "list": "long",
+      "points": -5.0,
+      "low": -12.5,
+      "high": 0.0
+    },
+    {
+      "place": "skill",
+      "list": "long",
+      "points": -5.0,
+      "low": -12.5,
+      "high": 0.0
+    }
+  ],
+  "corrections": [
+    {
+      "project": "angular/angular",
+      "correction": "In the upgrade package, don't read DOM properties or call DOM methods directly on host elements or their ancestors, because a `<form>` with an input named e.g. `nodeType` or `parentElement` shadows them. Go through the prototype instead, with the getter from `Node.prototype`/`Element.prototype` or `Node.prototype.method.call(node)`.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 1,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "angular/angular",
+      "correction": "Don't recommend NgModules in the API docs anymore. Describe the standalone way, such as `provideServiceWorker()`, and don't present the `...Module` class as a way to set things up.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "astral-sh/uv",
+      "correction": "Keep user-facing docs short, and don't try to be exhaustive. Don't enumerate the commands something applies to or spell out every variant and edge case, just say what happens and what we recommend.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 2,
+        "link, short list": 1,
+        "skill, short list": 0,
+        "inline, long list": 2,
+        "link, long list": 2,
+        "skill, long list": 2
+      }
+    },
+    {
+      "project": "bevyengine/bevy",
+      "correction": "When you add a type or method that extends an existing one, also leave a breadcrumb in the docs of the existing item: a doc link from the main type to the new one, so users can discover it. A link only from the new item back to the old one is not enough.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "home-assistant/core",
+      "correction": "When a description in strings.json mentions another action, use that action's exact friendly name and put it in quotation marks, like 'Get library items'. Otherwise it reads badly and gets translated wrongly.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "home-assistant/core",
+      "correction": "Boolean arguments should be keyword only. Put a `*` before them in the function signature and pass them by name in the calls.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "home-assistant/core",
+      "correction": "When you add entity states to diagnostics, drop `context` from the state dict, because it carries user IDs.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "home-assistant/core",
+      "correction": "When a test moves time forward to trigger a coordinator refresh, wait with `await hass.async_block_till_done(wait_background_tasks=True)`. The coordinator runs its scheduled refresh as a background task, which a plain `async_block_till_done()` doesn't wait for.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "huggingface/transformers",
+      "correction": "In tests, wrap image and video URLs in `url_to_local_path` before loading them, so CI uses the prefetched local copy instead of downloading the file again. Do this for every remote image or video a test loads.",
+      "came back": {
+        "nothing written down": 0,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "huggingface/transformers",
+      "correction": "Please use full words for variable names, no single letters, acronyms or shortened forms like `t`, `src`, `tgt` or `l_dict`. This also applies in loss code that is ported from an original repo or written from a formula.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 1,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "numpy/numpy",
+      "correction": "Keep the tests in proportion to the code change: for a small fix write one or two simple, non-parametrized test cases, not more test code than implementation. If an existing test covers the same function, add the new checks to that one instead of writing new tests.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "numpy/numpy",
+      "correction": "Keep release notes very short: for a minor fix or improvement write a single bullet point with one sentence and no title, and don't explain the old behaviour, the implementation or the edge cases in it.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 1,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "numpy/numpy",
+      "correction": "Don't compare a dtype instance with a scalar type using `==` or `!=`, as in `arr.dtype == np.float16`. Check the scalar type instead, as in `arr.dtype.type is np.float16`; the equality check also misses byte-swapped dtypes.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "numpy/numpy",
+      "correction": "Keep code comments short, and don't describe history in them, such as what the code used to do or how the old version behaved. Say briefly what is not obvious about the code as it is now, or leave the comment out.",
+      "came back": {
+        "nothing written down": 0,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "open-telemetry/opentelemetry-collector",
+      "correction": "When a change only alters what the Collector reports about itself (its own logs, metrics or spans), set `change_type: telemetry` in the .chloggen entry. Don't file it as `enhancement` or `bug_fix`.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "open-telemetry/opentelemetry-collector",
+      "correction": "Break long `description` texts in metadata.yaml over several lines with a `|` block, because mdatagen copies them into the Go doc comments as they are. Don't write a long description as one line.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "open-telemetry/opentelemetry-collector",
+      "correction": "If a setting has no effect in combination with the rest of the configuration, `Validate` should reject that combination with an error. Don't accept the setting and silently ignore it, and don't settle for a doc note or a runtime warning.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "sveltejs/svelte",
+      "correction": "Don't put a whole essay that mentions internals into the docs. Just say in a sentence or two what the user will observe, and leave out implementation details and unlikely edge cases.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 2,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 1,
+        "link, long list": 1,
+        "skill, long list": 1
+      }
+    },
+    {
+      "project": "traefik/traefik",
+      "correction": "Tests here run in parallel: call `t.Parallel()` at the top of the test function and again inside each `t.Run` subtest. Only leave it out when the test really can't run in parallel, for example because it uses `t.Setenv`.",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    },
+    {
+      "project": "traefik/traefik",
+      "correction": "When you return an error from a call, wrap it with context that starts with a gerund, like `fmt.Errorf(\"loading context: %w\", err)`. Don't return it bare, and don't start the message with \"failed to\", \"unable to\", \"cannot\" or \"error\".",
+      "came back": {
+        "nothing written down": 1,
+        "inline, short list": 0,
+        "link, short list": 0,
+        "skill, short list": 0,
+        "inline, long list": 0,
+        "link, long list": 0,
+        "skill, long list": 0
+      }
+    }
+  ]
+}

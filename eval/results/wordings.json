@@ -1,0 +1,41 @@
+{
+  "what": "Sentences added to the brief, against the brief that ships. \"tried\" is on 60 pull requests of 12 projects, \"tested\" on 120 of 24 others.",
+  "the added sentences": {
+    "trace": "Before you write anything, follow the change outward: open the callers of everything it touches, the code it relies on, similar code elsewhere and the tests, and work out what now behaves differently for each of them.",
+    "ask": "For every part of the change, ask yourself: which input, state or order of events breaks it, who relied on how it was before, what case does no test cover, and which text is no longer true?"
+  },
+  "tried": {
+    "requests": 118,
+    "ships": {
+      "caught": 52,
+      "comments": 323
+    },
+    "trace": {
+      "caught": 52,
+      "comments": 334
+    },
+    "ask": {
+      "caught": 58,
+      "comments": 353
+    },
+    "both": {
+      "caught": 56,
+      "comments": 353
+    }
+  },
+  "tested": {
+    "requests": 212,
+    "ships": {
+      "caught": 82,
+      "comments": 697
+    },
+    "ask": {
+      "caught": 84,
+      "comments": 758
+    },
+    "more caught, 95% interval": [
+      -0.09,
+      0.14
+    ]
+  }
+}

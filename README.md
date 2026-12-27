@@ -6,10 +6,10 @@ In Rapture, Atlas steered Jack with three words: *would you kindly*. With kindly
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.svg">
-  <img src="docs/results-light.svg" width="640" alt="56% more reviewer requests caught. Share of the changes reviewers asked for that the AI found: 27% without kindly, 42% with kindly. Corrected mistakes come back 8.5 times as often without kindly. Share of new sessions that made the corrected mistake again: 85% without kindly, 10% with kindly.">
+  <img src="docs/results-light.svg" width="640" alt="38% more reviewer requests caught. Share of the changes reviewers asked for that the AI found: 30% without kindly, 42% with kindly. Corrected mistakes come back 6.4 times as often without kindly. Share of new sessions that made the corrected mistake again: 85% without kindly, 13% with kindly.">
 </picture>
 
-<sub>The same AI on real open source code, reviewing in a session of its own: 166 requests in 14 projects, 20 corrections in 9. [How we measured](eval/README.md)</sub>
+<sub>The same AI on real open source code, reviewing in a session of its own: 628 requests in 62 projects, 20 corrections in 9. With a larger model, kindly caught 88% more. [How we measured](eval/README.md)</sub>
 
 ## Install
 
@@ -37,6 +37,6 @@ The agent fixed it and, unasked, added a line to `AGENTS.md`. Then a new session
 + async def _async_set_touchgo(self, *, on: bool)     # with kindly
 ```
 
-**Keep your human reviewers.** kindly makes more comments than an ordinary AI review, 5.9 per pull request instead of 3.4, and still misses more than half of what people ask for. We tested it with Claude Code.
+**Keep your human reviewers.** kindly makes more comments than an ordinary AI review, 5.6 per pull request instead of 3.1, and still misses at least half of what people ask for. We tested it with Claude Code.
 
 [Guide](docs/guide.md) · [Numbers and method](eval/README.md) · [Contributing](.github/CONTRIBUTING.md) · [Security](.github/SECURITY.md) · [MIT license](LICENSE)

@@ -1,111 +1,111 @@
 {
-  "projects": 14,
-  "pulls": 84,
-  "asked": 166,
+  "projects": 62,
+  "pulls": 324,
+  "asked": 628,
   "reviews": [
     {
       "review": "plain",
       "comments per pull request": "all",
-      "caught": 45,
-      "comments": 288,
-      "per pull request": 3.4,
-      "per catch": 6.4,
-      "right": 0.7,
+      "caught": 191,
+      "comments": 1004,
+      "per pull request": 3.1,
+      "per catch": 5.3,
+      "right": 0.72,
       "cost per pull request": 0.25,
-      "caught per dollar": 2.1,
-      "pull requests with a request": 75,
-      "pull requests with one caught": 25,
-      "pull requests with every request caught": 11
+      "caught per dollar": 2.3,
+      "pull requests with a request": 292,
+      "pull requests with one caught": 124,
+      "pull requests with every request caught": 58
     },
     {
       "review": "plain",
       "comments per pull request": "at most 5",
-      "caught": 32,
-      "comments": 249,
-      "per pull request": 3.0,
-      "per catch": 7.8,
-      "right": 0.68,
+      "caught": 171,
+      "comments": 889,
+      "per pull request": 2.7,
+      "per catch": 5.2,
+      "right": 0.71,
       "cost per pull request": 0.25,
-      "caught per dollar": 1.5,
-      "pull requests with a request": 75,
-      "pull requests with one caught": 24,
-      "pull requests with every request caught": 11
+      "caught per dollar": 2.1,
+      "pull requests with a request": 292,
+      "pull requests with one caught": 122,
+      "pull requests with every request caught": 58
     },
     {
       "review": "plain",
       "comments per pull request": "at most 3",
-      "caught": 25,
-      "comments": 189,
+      "caught": 150,
+      "comments": 717,
       "per pull request": 2.2,
-      "per catch": 7.6,
-      "right": 0.69,
+      "per catch": 4.8,
+      "right": 0.72,
       "cost per pull request": 0.25,
-      "caught per dollar": 1.2,
-      "pull requests with a request": 75,
-      "pull requests with one caught": 21,
-      "pull requests with every request caught": 10
+      "caught per dollar": 1.8,
+      "pull requests with a request": 292,
+      "pull requests with one caught": 113,
+      "pull requests with every request caught": 54
     },
     {
       "review": "kindly",
       "comments per pull request": "all",
-      "caught": 70,
-      "comments": 493,
-      "per pull request": 5.9,
-      "per catch": 7.0,
-      "right": 0.59,
+      "caught": 264,
+      "comments": 1816,
+      "per pull request": 5.6,
+      "per catch": 6.9,
+      "right": 0.55,
       "cost per pull request": 0.18,
-      "caught per dollar": 4.5,
-      "pull requests with a request": 75,
-      "pull requests with one caught": 37,
-      "pull requests with every request caught": 22
+      "caught per dollar": 4.6,
+      "pull requests with a request": 292,
+      "pull requests with one caught": 166,
+      "pull requests with every request caught": 92
     },
     {
       "review": "kindly",
       "comments per pull request": "at most 5",
-      "caught": 58,
-      "comments": 359,
-      "per pull request": 4.3,
-      "per catch": 6.2,
-      "right": 0.63,
+      "caught": 236,
+      "comments": 1372,
+      "per pull request": 4.2,
+      "per catch": 5.8,
+      "right": 0.59,
       "cost per pull request": 0.18,
-      "caught per dollar": 3.7,
-      "pull requests with a request": 75,
-      "pull requests with one caught": 35,
-      "pull requests with every request caught": 16
+      "caught per dollar": 4.1,
+      "pull requests with a request": 292,
+      "pull requests with one caught": 158,
+      "pull requests with every request caught": 80
     },
     {
       "review": "kindly",
       "comments per pull request": "at most 3",
-      "caught": 50,
-      "comments": 238,
+      "caught": 192,
+      "comments": 908,
       "per pull request": 2.8,
-      "per catch": 4.8,
-      "right": 0.66,
+      "per catch": 4.7,
+      "right": 0.65,
       "cost per pull request": 0.18,
-      "caught per dollar": 3.2,
-      "pull requests with a request": 75,
-      "pull requests with one caught": 31,
-      "pull requests with every request caught": 13
+      "caught per dollar": 3.3,
+      "pull requests with a request": 292,
+      "pull requests with one caught": 137,
+      "pull requests with every request caught": 67
     }
   ],
   "more caught with kindly": [
     {
       "comments per pull request": "all",
-      "more": 0.56,
-      "low": 0.28,
-      "high": 1.19
+      "more": 0.38,
+      "low": 0.24,
+      "high": 0.56
     },
     {
       "comments per pull request": "at most 5",
-      "more": 0.81,
-      "low": 0.31,
-      "high": 1.46
+      "more": 0.38,
+      "low": 0.21,
+      "high": 0.58
     },
     {
       "comments per pull request": "at most 3",
-      "more": 1.0,
-      "low": 0.32,
-      "high": 2.0
+      "more": 0.28,
+      "low": 0.1,
+      "high": 0.52
     }
   ],
   "by project": {
@@ -192,6 +192,294 @@
       "asked": 14,
       "plain": 2,
       "kindly": 4
+    },
+    "rails/rails": {
+      "pulls": 5,
+      "asked": 7,
+      "plain": 5,
+      "kindly": 3
+    },
+    "laravel/framework": {
+      "pulls": 5,
+      "asked": 5,
+      "plain": 0,
+      "kindly": 2
+    },
+    "apache/airflow": {
+      "pulls": 5,
+      "asked": 7,
+      "plain": 3,
+      "kindly": 2
+    },
+    "apache/kafka": {
+      "pulls": 5,
+      "asked": 10,
+      "plain": 3,
+      "kindly": 2
+    },
+    "spring-projects/spring-boot": {
+      "pulls": 5,
+      "asked": 13,
+      "plain": 5,
+      "kindly": 5
+    },
+    "kubernetes/kubernetes": {
+      "pulls": 5,
+      "asked": 12,
+      "plain": 3,
+      "kindly": 6
+    },
+    "scikit-learn/scikit-learn": {
+      "pulls": 5,
+      "asked": 13,
+      "plain": 5,
+      "kindly": 8
+    },
+    "pandas-dev/pandas": {
+      "pulls": 5,
+      "asked": 5,
+      "plain": 2,
+      "kindly": 4
+    },
+    "PostHog/posthog": {
+      "pulls": 5,
+      "asked": 13,
+      "plain": 3,
+      "kindly": 2
+    },
+    "vuejs/core": {
+      "pulls": 5,
+      "asked": 7,
+      "plain": 5,
+      "kindly": 5
+    },
+    "tokio-rs/tokio": {
+      "pulls": 5,
+      "asked": 8,
+      "plain": 3,
+      "kindly": 4
+    },
+    "zed-industries/zed": {
+      "pulls": 5,
+      "asked": 20,
+      "plain": 9,
+      "kindly": 6
+    },
+    "neovim/neovim": {
+      "pulls": 5,
+      "asked": 4,
+      "plain": 0,
+      "kindly": 1
+    },
+    "dotnet/aspnetcore": {
+      "pulls": 5,
+      "asked": 8,
+      "plain": 3,
+      "kindly": 3
+    },
+    "denoland/deno": {
+      "pulls": 5,
+      "asked": 15,
+      "plain": 5,
+      "kindly": 9
+    },
+    "rust-lang/rust-clippy": {
+      "pulls": 5,
+      "asked": 13,
+      "plain": 5,
+      "kindly": 8
+    },
+    "scipy/scipy": {
+      "pulls": 5,
+      "asked": 12,
+      "plain": 2,
+      "kindly": 4
+    },
+    "pytorch/pytorch": {
+      "pulls": 5,
+      "asked": 4,
+      "plain": 1,
+      "kindly": 2
+    },
+    "mastodon/mastodon": {
+      "pulls": 5,
+      "asked": 5,
+      "plain": 1,
+      "kindly": 5
+    },
+    "caddyserver/caddy": {
+      "pulls": 5,
+      "asked": 15,
+      "plain": 8,
+      "kindly": 11
+    },
+    "gohugoio/hugo": {
+      "pulls": 5,
+      "asked": 7,
+      "plain": 4,
+      "kindly": 5
+    },
+    "openssl/openssl": {
+      "pulls": 5,
+      "asked": 7,
+      "plain": 2,
+      "kindly": 2
+    },
+    "apache/arrow": {
+      "pulls": 5,
+      "asked": 14,
+      "plain": 4,
+      "kindly": 4
+    },
+    "trinodb/trino": {
+      "pulls": 5,
+      "asked": 26,
+      "plain": 4,
+      "kindly": 9
+    },
+    "nestjs/nest": {
+      "pulls": 5,
+      "asked": 9,
+      "plain": 3,
+      "kindly": 3
+    },
+    "fastapi/fastapi": {
+      "pulls": 5,
+      "asked": 4,
+      "plain": 2,
+      "kindly": 4
+    },
+    "facebook/react": {
+      "pulls": 5,
+      "asked": 7,
+      "plain": 2,
+      "kindly": 4
+    },
+    "swiftlang/swift": {
+      "pulls": 5,
+      "asked": 5,
+      "plain": 1,
+      "kindly": 2
+    },
+    "flutter/flutter": {
+      "pulls": 5,
+      "asked": 15,
+      "plain": 4,
+      "kindly": 4
+    },
+    "dotnet/efcore": {
+      "pulls": 5,
+      "asked": 9,
+      "plain": 3,
+      "kindly": 4
+    },
+    "NixOS/nixpkgs": {
+      "pulls": 5,
+      "asked": 5,
+      "plain": 1,
+      "kindly": 1
+    },
+    "ansible/ansible": {
+      "pulls": 5,
+      "asked": 13,
+      "plain": 3,
+      "kindly": 4
+    },
+    "pulumi/pulumi": {
+      "pulls": 5,
+      "asked": 10,
+      "plain": 1,
+      "kindly": 4
+    },
+    "containerd/containerd": {
+      "pulls": 5,
+      "asked": 9,
+      "plain": 4,
+      "kindly": 3
+    },
+    "containers/podman": {
+      "pulls": 5,
+      "asked": 10,
+      "plain": 3,
+      "kindly": 5
+    },
+    "element-hq/synapse": {
+      "pulls": 5,
+      "asked": 11,
+      "plain": 8,
+      "kindly": 8
+    },
+    "discourse/discourse": {
+      "pulls": 5,
+      "asked": 7,
+      "plain": 2,
+      "kindly": 3
+    },
+    "phoenixframework/phoenix_live_view": {
+      "pulls": 5,
+      "asked": 5,
+      "plain": 2,
+      "kindly": 2
+    },
+    "apache/spark": {
+      "pulls": 5,
+      "asked": 14,
+      "plain": 4,
+      "kindly": 3
+    },
+    "ClickHouse/ClickHouse": {
+      "pulls": 5,
+      "asked": 9,
+      "plain": 0,
+      "kindly": 2
+    },
+    "microsoft/vscode": {
+      "pulls": 5,
+      "asked": 7,
+      "plain": 0,
+      "kindly": 2
+    },
+    "microsoft/TypeScript": {
+      "pulls": 5,
+      "asked": 10,
+      "plain": 6,
+      "kindly": 7
+    },
+    "quarkusio/quarkus": {
+      "pulls": 5,
+      "asked": 5,
+      "plain": 1,
+      "kindly": 0
+    },
+    "opensearch-project/OpenSearch": {
+      "pulls": 5,
+      "asked": 5,
+      "plain": 2,
+      "kindly": 2
+    },
+    "apache/beam": {
+      "pulls": 5,
+      "asked": 8,
+      "plain": 2,
+      "kindly": 1
+    },
+    "scala/scala3": {
+      "pulls": 5,
+      "asked": 6,
+      "plain": 1,
+      "kindly": 3
+    },
+    "pytest-dev/pytest": {
+      "pulls": 5,
+      "asked": 22,
+      "plain": 5,
+      "kindly": 8
+    },
+    "llvm/llvm-project": {
+      "pulls": 5,
+      "asked": 7,
+      "plain": 1,
+      "kindly": 3
     }
   }
 }

@@ -6,14 +6,15 @@ Three experiments answer that for public repositories, in a way that could prove
 
 | Claim | Numbers | Say with it |
 |---|---|---|
-| Reviews catch 56% more of what reviewers ask for | 70 instead of 45 of 166, in 84 pull requests of 14 projects | The likely range is 28% to 119%, and it makes more comments: 5.9 instead of 3.4 |
-| Twice as many catches for the money | 4.5 instead of 2.1 for every dollar at API prices | $0.18 instead of $0.25 per pull request |
-| Twice as many pull requests where the AI caught everything | 22 instead of 11 of 75 | Counted afterwards, not a measure we chose before the test |
+| Reviews catch 38% more of what reviewers ask for | 264 instead of 191 of 628, in 324 pull requests of 62 projects | The likely range is 24% to 56%, and it makes more comments: 5.6 instead of 3.1 |
+| With a larger model they catch 88% more | 231 instead of 123 of 462, in 240 of those pull requests, 48 projects | The likely range is 59% to 126%, with 7.1 comments instead of 2.6 |
+| Twice as many catches for the money | 4.6 instead of 2.3 for every dollar at API prices | $0.18 instead of $0.25 per pull request |
+| 59% more pull requests where the AI caught everything | 92 instead of 58 of 292 | Counted afterwards, not a measure we chose before the test |
 | Agents fix more of what reviewers would ask for before anybody reviews | 38 instead of 24 of 137 requests, in 81 pull requests of 30 projects | The likely range is 7 to 22 more. They also change more lines, 2,349 instead of 1,524 |
-| Agents write corrections down without being asked | 20 of 20, and 0 of 20 without kindly | One session each |
-| A corrected mistake rarely comes back | 2 of 20 new sessions (10%) instead of 51 of 60 (85%) | For mistakes the AI makes by itself, in tasks that invite them |
-| No clutter | 0 of 10 comments about one place left a line | |
-| Agents remember to review | 20 of 20 ran `kindly review` before they finished | |
+| Agents write corrections down without being asked | 39 of 40, and 0 of 20 without kindly | 38 of the 40 lines say enough to avoid the mistake |
+| A corrected mistake rarely comes back | 8 of 60 new sessions (13%) instead of 51 of 60 (85%) | For mistakes the AI makes by itself, in tasks that invite them |
+| No clutter | 1 of 30 comments about one place left a line | |
+| Agents remember to review | 60 of 60 ran `kindly review` before they finished | |
 
 # Reviews: how many of the changes reviewers ask for does an AI find?
 
@@ -23,28 +24,47 @@ Three experiments answer that for public repositories, in a way that could prove
 
 ## Result
 
-The projects were chosen before any of them was looked at, and none was used while writing the instructions: Angular, Bevy, Envoy, Helix, Home Assistant, Matplotlib, Moby, NumPy, OpenTelemetry Collector, Svelte, Symfony, Traefik, Transformers and uv.
+The test ran three times, on projects chosen before the run. The first time on 14: Angular, Bevy, Envoy, Helix, Home Assistant, Matplotlib, Moby, NumPy, OpenTelemetry Collector, Svelte, Symfony, Traefik, Transformers and uv. The second time on 24 more: Airflow, Arrow, ASP.NET Core, Caddy, Clippy, Deno, Hugo, Kafka, Kubernetes, Laravel, Mastodon, Neovim, OpenSSL, pandas, PostHog, PyTorch, Rails, scikit-learn, SciPy, Spring Boot, Tokio, Trino, Vue and Zed. The third time on another 24: Ansible, Beam, ClickHouse, containerd, Discourse, EF Core, FastAPI, Flutter, LLVM, Nest, Nixpkgs, OpenSearch, Phoenix LiveView, Podman, Pulumi, pytest, Quarkus, React, Scala 3, Spark, Swift, Synapse, TypeScript and VS Code. Before the second and the third run we had decided to quote all of them together, whatever they said.
 
 | | Ordinary review | With kindly |
 |---|---|---|
-| Pull requests, projects | 84, 14 | the same |
-| Changes the reviewers asked for | 166 | the same |
-| Caught | 45 (27%) | 70 (42%): 56% more, 28% to 119% |
-| Caught by the 5 likeliest comments of each review | 32 | 58: 81% more, 31% to 146% |
-| Caught by the 3 likeliest comments of each review | 25 | 50: 100% more, 32% to 200% |
-| Comments per pull request | 3.4 | 5.9 |
-| Comments for every request caught | 6.4 | 7.0 |
-| Comments the judge called right and worth changing | 70% | 59% |
+| Pull requests, projects | 324, 62 | the same |
+| Changes the reviewers asked for | 628 | the same |
+| Caught | 191 (30%) | 264 (42%): 38% more, 24% to 56% |
+| Caught by the 5 likeliest comments of each review | 171 | 236: 38% more, 21% to 58% |
+| Caught by the 3 likeliest comments of each review | 150 | 192: 28% more, 10% to 52% |
+| Comments per pull request | 3.1 | 5.6 |
+| Comments for every request caught | 5.3 | 6.9 |
+| Comments the judge called right and worth changing | 72% | 55% |
 
-The range is a 95% interval from drawing the projects again 10,000 times. Everything per project is in [review.json](results/review.json).
+The range is a 95% interval from drawing the projects again 10,000 times. Everything per project is in [review.json](results/review.json). kindly caught more in 38 projects, as many in 13 and fewer in 11.
 
-The ordinary reviews were made once, and compared with three versions of kindly on the same pull requests: one that also showed past review comments caught 69, the same instructions without them 69, and the version that ships, with a few words changed, 70.
+- **The later runs were less flattering.** kindly caught 56% more in the first 14 projects (28% to 119%), 32% more in the next 24 (9% to 58%) and 34% more in the last 24 (14% to 63%). Until then we quoted the 56%.
+- **The last 24 were first used to test another wording,** so we knew what kindly had caught there before we made the ordinary reviews.
+- **Four projects were not new to us.** Airflow, Deno, scikit-learn and Zed had been used while working out the instructions, which we noticed after the run. Without them kindly caught 41% more in all (27% to 60%).
 
-All comments of both reviews is the measure we settled on before the test. With only the three likeliest comments of each, kindly caught twice as many, but one project weighs heavily there: without Helix it is 35 against 21, or 67% more.
+On the first 84 pull requests the ordinary reviews were compared with three versions of kindly: one that also showed past review comments caught 69, the same instructions without them 69, and the version that ships, with a few words changed, 70.
+
+All comments of both reviews is the measure we settled on before the test.
+
+## With a larger model
+
+The 240 pull requests of the second and the third run, with a larger model for both reviews. We had decided to report it whatever it said.
+
+| | Ordinary review | With kindly |
+|---|---|---|
+| Caught, of 462 | 123 (27%) | 231 (50%): 88% more, 59% to 126% |
+| Caught by the 5 likeliest comments of each review | 120 | 200: 67% more, 43% to 98% |
+| Caught by the 3 likeliest comments of each review | 109 | 162: 49% more, 26% to 79% |
+| Comments per pull request | 2.6 | 7.1 |
+| Comments the judge called right and worth changing | 79% | 52% |
+| Cost per pull request | $0.42 | $0.29 |
+
+The larger model by itself said less than the smaller one, and caught less. With kindly it said more, and caught more. With kindly it caught more in 38 projects, as many in 8 and fewer in 2. That was 97% more in the second run and 76% more in the third. The judge was the same model here, so it judged its own kind of reviews. Everything is in [review-stronger.json](results/review-stronger.json).
 
 ## What to keep in mind
 
-- Models did the judging. A coding agent read 24 matches picked at random on these pull requests, before the version that ships was run on them, and doubted 3 or 4: a broad comment sometimes counted for several narrow requests.
+- Models did the judging. A coding agent read 24 matches picked at random on the first 84 pull requests, before the version that ships was run on them, and doubted 3 or 4: a broad comment sometimes counted for several narrow requests.
 - Pull requests without review comments are not in the test, so it says nothing about comments on changes that nobody objected to.
 - Reviewers miss things too. An AI comment that matches no request can still be right, which is what the last row of the table is about.
 - The ordinary review is a prompt of three sentences that asks for the problems, a line and a likelihood for each. A team that has tuned its own prompt will gain less.
@@ -55,14 +75,16 @@ The brief asks for a likelihood from 0 to 100 with every comment. We looked at t
 
 | kindly's comments | Per pull request | Right | Requests caught |
 |---|---|---|---|
-| All | 5.9 | 59% | 70 |
-| 30 and over | 3.0 | 83% | 51 |
-| 45 and over | 1.0 | 94% | 37 |
-| All of the ordinary review | 3.4 | 70% | 45 |
+| All | 5.6 | 55% | 264 |
+| 30 and over | 3.0 | 78% | 191 |
+| 45 and over | 1.1 | 92% | 113 |
+| All of the ordinary review | 3.1 | 72% | 191 |
+
+So most of what kindly gains comes from the comments it is less sure of. With the larger model, those at 30 and over were 3.1 per pull request, 80% of them right, and caught 159 of 462. The ordinary review made 2.6, 79% right, and caught 123.
 
 ## Is what it says true?
 
-"Right" above mixes two questions: whether a comment is true, and whether a model thinks it worth changing. So we had the larger model sort all 781 comments of both reviews, with the whole change in view and without knowing which review they came from.
+"Right" above mixes two questions: whether a comment is true, and whether a model thinks it worth changing. So we had the larger model sort all 781 comments of both reviews on the first 84 pull requests, with the whole change in view and without knowing which review they came from.
 
 | Comments per pull request | Ordinary review | With kindly |
 |---|---|---|
@@ -113,21 +135,48 @@ A second test on 51 pull requests of 18 other projects found the same: 25 instea
 
 | | Without kindly | With kindly |
 |---|---|---|
-| Corrections written down | 0 of 20 | 20 of 20 |
-| The mistake came back | 51 of 60 sessions (85%) | 2 of 20 sessions (10%) |
-| Comments about one place only that left a line | | 0 of 10 |
+| Corrections written down | 0 of 20 | 39 of 40 |
+| The mistake came back | 51 of 60 sessions (85%) | 8 of 60 sessions (13%) |
+| Comments about one place only that left a line | | 1 of 30 |
 | The session with the comment | $0.11, 25 seconds | $0.13, 28 seconds |
 | The new session | $0.19 | $0.18 |
 
-The difference is 57 to 92 points (95% interval from drawing the corrections again). It passed the marks we had set before the runs. A line has 21 words on average, and every correction with its line is in [corrections.json](results/corrections.json).
+The difference is 53 to 88 points (95% interval from drawing the corrections again). It passed the marks we had set before the runs. A line has 21 words on average, and every correction with its line is in [corrections.json](results/corrections.json).
 
-- Without kindly nothing was kept, so its new sessions are plain ones, three for each correction. With kindly there was one for each, and in it the agent also ran `kindly review`, which may have helped.
+- Without kindly nothing was kept, so its new sessions are plain ones, three for each correction. With kindly there were one and then two, and in them the agent also ran `kindly review`, which may have helped.
 - **The first wording failed.** It got the same 20 corrections written down as well, but also left a line for 8 of 8 comments about one place, such as "Proofread new or edited comments for spelling". The section now tells a slip from a convention. We changed it on comments outside the test, and measured it on 10 new ones.
 - **The line does the work.** In an earlier run we asked for the correction to be written into `AGENTS.md`, and the mistake came back in 7 of 60 sessions. kindly makes sure that the line gets written.
-- **Both mistakes that came back** were about keeping documentation short, which is hard to put in a line.
+- **Six of the eight that came back** were about keeping documentation short, which is hard to put in a line.
+- **With kindly it ran twice.** The first run had one new session for each correction, and the mistake came back in 2 of 20. Another run three days later had two for each, and 6 of 40. Until then we quoted 10%.
 - **85% is for mistakes the AI makes**, in tasks written to invite them. For the other 19 corrections it did well without help.
 - Claude Code's memory kept none of the corrections in these sessions. It may in others, but only for the person it belongs to.
 - We compared the verdicts on 10 of the 20 sessions with kindly, and 45 of the earlier ones, with the code. All were right.
+
+## Does it matter where the line is written?
+
+kindly keeps conventions in the instructions file that every session loads. We compared that with a `CONVENTIONS.md` that the file tells the agent to read, and with a skill of the project. The corrections were the same 20, with two new sessions for each setup. Once the list held only the project's own corrections, 1 to 4 lines, and once all 39 of the test.
+
+| The mistake came back in | Own corrections | All 39 |
+|---|---|---|
+| The instructions file | 5 of 40 | 5 of 40 |
+| `CONVENTIONS.md`, linked | 1 of 40 | 3 of 40 |
+| A skill | 0 of 40 | 3 of 40 |
+| Nothing written down | 18 of 20 | |
+
+- **Both other places work at least as well.** The differences could be chance, 0 to 28 points. The agent opened the file or the skill in every session.
+- With 39 lines a session read 7% to 8% fewer tokens when they were elsewhere, and cost about the same.
+- Only Claude Code was tested. A skill works only in agents that know skills. Counts are in [places.json](results/places.json).
+
+Here the list was already written. So we also ran the whole chain with a section that asks for the line in `CONVENTIONS.md`, next to the section that ships:
+
+| | Instructions file (ships) | `CONVENTIONS.md`, linked |
+|---|---|---|
+| Corrections written down well enough | 18 of 20 | 19 of 20 |
+| Comments about one place only that left a line | 1 of 20 | 1 of 20 |
+| The mistake came back | 6 of 40 | 4 of 40 |
+| New sessions that read the file | | 40 of 40 |
+
+It passed the marks set before the run. The first try of the new sessions is not counted: our folder names had a character that Claude Code refuses to write to, so none of them changed anything. Every line is in [linked.json](results/linked.json).
 
 # Can you believe what `kindly try` shows?
 
@@ -150,7 +199,7 @@ Each of these was in kindly until its measurement came in.
 
 | Idea | What we found |
 |---|---|
-| Show the AI the 40 past review comments closest to the change | On the same 84 pull requests it caught 69, and the same instructions without the past comments 69 as well. While working it out, on 48 other pull requests in 8 projects, it had looked better: 53 against 45 of 100 |
+| Show the AI the 40 past review comments closest to the change | On the first 84 pull requests it caught 69, and the same instructions without the past comments 69 as well. While working it out, on 48 other pull requests in 8 projects, it had looked better: 53 against 45 of 100 |
 | Lint rules that a model writes from past review comments | Caught 1 of 461 requested changes in 18 projects |
 | Checks that a model writes from past review comments | Caught 38 of the 461 together with the rules, and added 28 to a timid AI review that caught 71. Just asking that AI for more comments gained more. One in six newer comments repeated an older one, which is the most that learning from them could catch |
 | Rules and checks that keep a project's corrections, run before each commit, in CI and in reviews | The mistake came back in 3 of 60 sessions, and with a plain line in `AGENTS.md` in 7 of 60. That can be chance (0 to 15 points), and missed the mark we had set. The line needs no hook, no CI and no tool. Counts are in [rules-or-a-line.json](results/rules-or-a-line.json) |
@@ -158,6 +207,7 @@ Each of these was in kindly until its measurement came in.
 | A subagent that knows nothing of the change reviews it, and the agent fixes what it finds | On 14 of the 84 pull requests, with 61 requests, agents fixed 27 instead of 24, and made 63 instead of 37 edits that matter. They also added 1,687 changed lines instead of 731, half of the pull requests again, and 6 harmful edits instead of 1 |
 | The same, with the smallest edit and no matters of taste | On the 30 pull requests of the own change, against the words that ship: 54 instead of 34 edits that matter (10 to 31 more), 14 instead of 13 requests fixed, and as many changed lines. But 30 instead of 23 edits were only polish and 4 instead of 1 harmful, more than we had allowed before the run. It costs $0.29 instead of $0.17. Counts are in [own-subagent.json](results/own-subagent.json), where `before` is the version that ships; all sessions were judged anew for it |
 | The same, fixing only what is wrong, untested, misleading or against the project's habits, and then rereading the edits | The best of five more wordings on those 30 pull requests. On 51 new ones, with 84 requests in 18 other projects, against the words that ship: 95 instead of 75 edits that matter (2 fewer to 40 more), 24 instead of 25 requests fixed, 40 instead of 38 edits nobody asked for that were only polish, 1 instead of 2 harmful. It missed the marks set before the run, and costs $0.30 instead of $0.17. Counts are in [own-fix-first.json](results/own-fix-first.json), where `before` is the version that ships |
+| One more sentence for the reviewer: which input breaks this, who relied on it, what does no test cover, which text is no longer true? | The best of three wordings on 60 pull requests, where it caught 58 instead of 52 of 118. On 120 new ones it caught 84 instead of 82 of 212 (9% fewer to 14% more), with 9% more comments. All three are in [wordings.json](results/wordings.json) |
 | Lint rules for every project | Where reviewers had commented on code such a rule flags, they asked for what the rule wants in 16 of 19 cases for tests that sleep, 12 of 30 for commented-out code, about 20 of 223 for TODO comments, and almost never for the rest. In 4,500 commits of 15 projects, about 9 in 10 alarms about commented-out code were false |
 | Failing when a lockfile lags behind | 3 alarms in 360 dependency changes, all three false |
 | Longer instructions that take the AI through the review step by step | Caught 44 where the short ones caught 45, of 100 |

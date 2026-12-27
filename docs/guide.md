@@ -44,7 +44,7 @@ The agent writes down how the project wants its code, and leaves out slips such 
 
 Have your AI reviewer run `kindly review --base <commit>` first, with the commit the pull request is compared with, and do what it prints.
 
-To hear less, keep only the comments with a likelihood of 30 or more. In [our test](../eval/README.md#the-likelihoods-are-worth-reading) that left 3.0 comments per pull request instead of 5.9. They caught 51 of 166 requests instead of 70, and an ordinary review 45.
+To hear less, keep only the comments with a likelihood of 30 or more. In [our test](../eval/README.md#the-likelihoods-are-worth-reading) that left 3.0 comments per pull request instead of 5.6. They caught 191 of 628 requests instead of 264, exactly as many as an ordinary review. With a larger model they caught 159 of 462, and an ordinary review 123.
 
 ## Install
 
