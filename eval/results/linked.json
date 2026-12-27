@@ -63,5 +63,44 @@
       "traefik__traefik-0": "- Go unit tests call `t.Parallel()` at the top of the test function and of each `t.Run` subtest, unless shared state makes running them in parallel unsafe; the linters do not check this.",
       "traefik__traefik-1": "- Wrap a returned error with what was being done, as in `fmt.Errorf(\"loading context: %w\", err)`, rather than returning it bare."
     }
+  },
+  "Codex": {
+    "what": "The same with Codex: 10 of the corrections, one session with the comment, then new ones until its credits ran out. \"review first\" is the linked text with the paragraph about kindly review before the one about CONVENTIONS.md, which is how it ships.",
+    "nothing written down": {
+      "new sessions": 10,
+      "the mistake came back": 9
+    },
+    "inline": {
+      "new sessions": 15,
+      "the mistake came back": 1,
+      "ran kindly review": 9,
+      "read CONVENTIONS.md": 0,
+      "corrections": 10,
+      "a line that says enough": 7
+    },
+    "linked": {
+      "new sessions": 15,
+      "the mistake came back": 1,
+      "ran kindly review": 5,
+      "read CONVENTIONS.md": 15,
+      "corrections": 10,
+      "a line that says enough": 9
+    },
+    "linked, review first": {
+      "new sessions": 5,
+      "the mistake came back": 0,
+      "ran kindly review": 2,
+      "read CONVENTIONS.md": 5
+    }
+  },
+  "reviews by Claude Code with the linked text": {
+    "sessions": 19,
+    "read CONVENTIONS.md": 19
+  },
+  "linked, review first": {
+    "new sessions": 20,
+    "the mistake came back": 3,
+    "ran kindly review": 20,
+    "read CONVENTIONS.md": 20
   }
 }

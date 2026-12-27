@@ -30,13 +30,13 @@ Not sure yet? `kindly try` shows what your agent would have caught in your last 
 
 > Boolean arguments should be keyword only
 
-The agent fixed it and, unasked, added a line to `AGENTS.md`. Then a new session wrote other code:
+The agent fixed it and, unasked, added a line to `CONVENTIONS.md`. Then a new session wrote other code:
 
 ```diff
-- async def _async_set_touchgo(self, state: bool)     # without kindly
-+ async def _async_set_touchgo(self, *, on: bool)     # with kindly
+- async def _async_set_touchgo(self, state: bool)        # without kindly
++ async def _async_set_touchgo(self, *, state: bool)     # with kindly
 ```
 
-**Keep your human reviewers.** kindly makes more comments than an ordinary AI review, 5.6 per pull request instead of 3.1 (7.1 instead of 2.6 with the larger model), and still misses at least half of what people ask for. We tested it with Claude Code.
+**Keep your human reviewers.** kindly makes more comments than an ordinary AI review, 5.6 per pull request instead of 3.1 (7.1 instead of 2.6 with the larger model), and still misses at least half of what people ask for. We tested it with Claude Code. With Codex, corrections work too, but it often skips the review.
 
 [Guide](docs/guide.md) · [Numbers and method](eval/README.md) · [Contributing](.github/CONTRIBUTING.md) · [Security](.github/SECURITY.md) · [MIT license](LICENSE)

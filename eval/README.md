@@ -1,6 +1,6 @@
 # Does kindly help?
 
-Three experiments answer that for public repositories, in a way that could prove kindly wrong: [review.py](review.py) for a review in a session of its own, [own.py](own.py) for an agent that reviews its own change, and [corrections.py](corrections.py) for corrections. All ran with Claude Code; other agents are not tested.
+Three experiments answer that for public repositories, in a way that could prove kindly wrong: [review.py](review.py) for a review in a session of its own, [own.py](own.py) for an agent that reviews its own change, and [corrections.py](corrections.py) for corrections. All ran with Claude Code; Codex is tested only for corrections.
 
 ## Numbers to quote
 
@@ -154,7 +154,7 @@ The difference is 53 to 88 points (95% interval from drawing the corrections aga
 
 ## Does it matter where the line is written?
 
-kindly keeps conventions in the instructions file that every session loads. We compared that with a `CONVENTIONS.md` that the file tells the agent to read, and with a skill of the project. The corrections were the same 20, with two new sessions for each setup. Once the list held only the project's own corrections, 1 to 4 lines, and once all 39 of the test.
+Up to 0.2 kindly kept conventions in the instructions file that every session loads. Now they go in a `CONVENTIONS.md` that the file tells the agent to read. We compared the two, and also a skill of the project. The corrections were the same 20, with two new sessions for each setup. Once the list held only the project's own corrections, 1 to 4 lines, and once all 39 of the test.
 
 | The mistake came back in | Own corrections | All 39 |
 |---|---|---|
@@ -167,9 +167,9 @@ kindly keeps conventions in the instructions file that every session loads. We c
 - With 39 lines a session read 7% to 8% fewer tokens when they were elsewhere, and cost about the same.
 - Only Claude Code was tested. A skill works only in agents that know skills. Counts are in [places.json](results/places.json).
 
-Here the list was already written. So we also ran the whole chain with a section that asks for the line in `CONVENTIONS.md`, next to the section that ships:
+Here the list was already written. So we also ran the whole chain with a section that asks for the line in `CONVENTIONS.md`, next to the section of 0.2:
 
-| | Instructions file (ships) | `CONVENTIONS.md`, linked |
+| | Instructions file (0.2) | `CONVENTIONS.md`, linked |
 |---|---|---|
 | Corrections written down well enough | 18 of 20 | 19 of 20 |
 | Comments about one place only that left a line | 1 of 20 | 1 of 20 |
@@ -177,6 +177,19 @@ Here the list was already written. So we also ran the whole chain with a section
 | New sessions that read the file | | 40 of 40 |
 
 It passed the marks set before the run. The first try of the new sessions is not counted: our folder names had a character that Claude Code refuses to write to, so none of them changed anything. Every line is in [linked.json](results/linked.json).
+
+The section that ships differs a little from the one in this table: the paragraph about `kindly review` comes first, and the agent is also told to read the file before a review. In 20 new sessions with it, all 20 ran the review and read the file, and the mistake came back in 3. The numbers at the top of this page are from the section of 0.2.
+
+**With Codex** we tried 10 of the corrections, until its credits ran out:
+
+| | Nothing written down | Instructions file (0.2) | `CONVENTIONS.md`, linked |
+|---|---|---|---|
+| Corrections written down well enough | | 7 of 10 | 9 of 10 |
+| The mistake came back | 9 of 10 | 1 of 15 | 1 of 15 |
+| New sessions that read the file | | | 15 of 15 |
+| New sessions that ran `kindly review` | | 9 of 15 | 5 of 15 |
+
+So corrections work with Codex too. But it often skips the review, which Claude Code never did here, and perhaps more often with the linked file. With the paragraph about the review first, 2 of 5 ran it, which is too few to tell.
 
 # Can you believe what `kindly try` shows?
 
