@@ -75,7 +75,7 @@ On Windows, or by hand: the [releases](https://github.com/NilssonMandola/kindly-
 
 ## Update
 
-Run the install line again. Nothing breaks if you never do: a release changes what kindly says only when it measured better. Run `kindly init` again when the release notes mention the section.
+Run the install line again. Nothing breaks if you never do: a release changes what kindly says only after it passed a test with marks set before. Run `kindly init` again when the release notes mention the section.
 
 ## Remove
 
