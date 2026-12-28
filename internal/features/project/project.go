@@ -147,7 +147,7 @@ func writeSection(top, path, instructions string) (State, error) {
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return "", err
 	}
-	text, section := string(content), begin+"\n"+strings.TrimSpace(instructions)+"\n"+end+"\n"
+	text, section := string(content), begin+"\n\n"+strings.TrimSpace(instructions)+"\n"+end+"\n"
 	start := strings.Index(text, beginMark)
 	if start < 0 {
 		if text != "" {

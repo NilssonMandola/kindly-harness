@@ -20,6 +20,7 @@ usage:
                       print a brief for the AI that reviews your change: what a maintainer would look for
   kindly init [dir]   tell the project's coding agents to run kindly review and to write corrections down, in the
                       instruction file they read; run it again to update that section
+  kindly shift        print a brief for your AI: how to turn a mistake into a lint rule, type or test that CI runs
   kindly try [--agent <name>] [--model <name>] [--pulls <number>] [--yes] [--json] [dir]
                       see what kindly would have caught in this project: your agent reviews its latest pull requests
                       again, next to what the reviewers asked for; needs gh, and asks before it starts the agent
@@ -66,6 +67,8 @@ func run(ctx context.Context, t terminal, args []string) error {
 		files, err := project.Init(o.dir, harness.Instructions)
 		printFiles(w, files)
 		return err
+	case "shift":
+		fmt.Fprint(w, harness.Shift)
 	case "try":
 		return runTry(ctx, t, o)
 	case "version", "--version":

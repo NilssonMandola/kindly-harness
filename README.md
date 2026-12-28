@@ -37,6 +37,8 @@ The agent fixed it and, unasked, added a line to `CONVENTIONS.md`. Then a new se
 + async def _async_set_touchgo(self, *, state: bool)     # with kindly
 ```
 
+**When CI could catch it from then on,** your agent says so. Answer *shift left*, and it adds a lint rule, type or test with `kindly` in its name, and shows you that it fails on the mistake. [What such checks catch and miss](docs/guide.md#shift-left)
+
 **Keep your human reviewers.** kindly makes more comments than an ordinary AI review, 5.6 per pull request instead of 3.1 (7.1 instead of 2.6 with the larger model), and still misses at least half of what people ask for. We tested it with Claude Code. With Codex, corrections work too, but it often skips the review.
 
 [Guide](docs/guide.md) · [Numbers and method](eval/README.md) · [Contributing](.github/CONTRIBUTING.md) · [Security](.github/SECURITY.md) · [MIT license](LICENSE)

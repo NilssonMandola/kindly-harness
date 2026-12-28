@@ -6,6 +6,7 @@
 |---|---|
 | `kindly review` | Print the brief for the AI that reviews your change. Works in any git repository, without setup |
 | `kindly init` | Add kindly's section to the instructions your agents read. Run it again to update the section |
+| `kindly shift` | Print how to turn a mistake into a check that CI runs. Your agent runs it when you say "shift left" |
 | `kindly try` | See what kindly would have caught in your project, before you add it |
 | `kindly version` | Print the version |
 
@@ -23,7 +24,7 @@ It changes nothing in your project and posts nothing. The agent can only read, i
 
 ## What `init` writes
 
-One section of about 140 words, [this one](../harness/instructions.md), in `AGENTS.md`. If the project has a `CLAUDE.md`, `GEMINI.md` or `.github/copilot-instructions.md` with text of its own, it goes there too. kindly touches nothing outside its section, and adds no other files.
+One section of about 200 words, [this one](../harness/instructions.md), in `AGENTS.md`. If the project has a `CLAUDE.md`, `GEMINI.md` or `.github/copilot-instructions.md` with text of its own, it goes there too. kindly touches nothing outside its section, and adds no other files.
 
 Everybody on the project needs kindly installed for the reviews. Without it, corrections still work: that part is only instructions.
 
@@ -41,6 +42,16 @@ They go in `CONVENTIONS.md` at the root of the project, one line each. Your agen
 The agent writes down how the project wants its code, and leaves out slips such as a typo or a missed case. The lines are yours to edit. When a newer model stops making a mistake, delete its line.
 
 Up to 0.2 they went under a Conventions heading in `AGENTS.md`. Those lines keep working where they are. Run `kindly init` again to get the new section, and move them if you want a shorter `AGENTS.md`.
+
+## Shift left
+
+A line helps the agents that read it. A check in CI stops the mistake whoever makes it. After a correction that a program could check, your agent ends with:
+
+> CI could catch this from now on. Say "shift left" and I'll add the check.
+
+It adds nothing until you do. Then it writes a type, lint rule or test with the tools your project has, makes sure a workflow runs it, and shows it failing on the mistake and passing on the fix. Everything it adds has `kindly` in its name, and the line in `CONVENTIONS.md` stays.
+
+Read what the agent says the check misses before you trust a green tick. In [our test](../eval/README.md#shift-left-can-ci-catch-it-from-then-on) 6 of 9 checks caught the mistake every time and 3 never did, and some reported code that was fine.
 
 ## In CI
 

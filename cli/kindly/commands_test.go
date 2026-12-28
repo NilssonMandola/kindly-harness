@@ -47,6 +47,12 @@ func TestReviewExplainsWhatStoppedIt(t *testing.T) {
 	}
 }
 
+func TestShiftPrintsHowToAddACheck(t *testing.T) {
+	if out, err := kindly(t, "shift"); err != nil || out != harness.Shift {
+		t.Errorf("kindly shift: %v\n%s", err, out)
+	}
+}
+
 func TestInitSaysWhatItDid(t *testing.T) {
 	dir := repository(t)
 	write(t, dir, ".gitignore", "AGENTS.md\n")

@@ -12,7 +12,7 @@ import (
 
 const (
 	instructions = "## kindly\n\nRun it.\n"
-	section      = "<!-- kindly:begin, rewritten by kindly init -->\n## kindly\n\nRun it.\n<!-- kindly:end -->\n"
+	section      = "<!-- kindly:begin, rewritten by kindly init -->\n\n## kindly\n\nRun it.\n<!-- kindly:end -->\n"
 )
 
 func TestInitWritesOnceToEachFileAgentsRead(t *testing.T) {
@@ -105,7 +105,7 @@ func TestInitLeavesAloneWhatItCannotWriteSafely(t *testing.T) {
 
 // TestThisRepositoryHasTheSection keeps the instructions kindly is developed with the same as those it ships.
 func TestThisRepositoryHasTheSection(t *testing.T) {
-	want := begin + "\n" + strings.TrimSpace(harness.Instructions) + "\n" + end + "\n"
+	want := begin + "\n\n" + strings.TrimSpace(harness.Instructions) + "\n" + end + "\n"
 	if !strings.Contains(read(t, "../../..", "AGENTS.md"), want) {
 		t.Error("AGENTS.md has another section than kindly ships; run 'make run ARGS=init'")
 	}

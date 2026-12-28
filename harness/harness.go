@@ -15,6 +15,11 @@ var Review string
 //go:embed instructions.md
 var Instructions string
 
+// Shift is what kindly shift prints: how to turn a mistake into a check.
+//
+//go:embed shift.md
+var Shift string
+
 // TryReview goes between the brief and a change that kindly try has reviewed again.
 //
 //go:embed try-review.md

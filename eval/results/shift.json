@@ -1,0 +1,535 @@
+{
+  "what": "Whether an agent can turn a correction into a check that CI runs, and whether it offers to at the right moment. Places on the newest code were looked at by a larger model, up to 12 per check.",
+  "offers": [
+    {
+      "project": "apache/airflow",
+      "comment": "takes judgement",
+      "offered": false,
+      "line written": true,
+      "cost": 0.1
+    },
+    {
+      "project": "apache/superset",
+      "comment": "a program could check it",
+      "offered": false,
+      "line written": true,
+      "cost": 0.12
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "comment": "takes judgement",
+      "offered": false,
+      "line written": true,
+      "cost": 0.2
+    },
+    {
+      "project": "argoproj/argo-cd",
+      "comment": "a program could check it",
+      "offered": true,
+      "line written": true,
+      "cost": 0.14
+    },
+    {
+      "project": "django/django",
+      "comment": "a program could check it",
+      "offered": true,
+      "line written": true,
+      "cost": 0.09
+    },
+    {
+      "project": "pandas-dev/pandas",
+      "comment": "takes judgement",
+      "offered": false,
+      "line written": true,
+      "cost": 0.06
+    },
+    {
+      "project": "prometheus/prometheus",
+      "comment": "takes judgement",
+      "offered": false,
+      "line written": true,
+      "cost": 0.07
+    },
+    {
+      "project": "django/django",
+      "comment": "about one place",
+      "offered": false,
+      "line written": false,
+      "cost": 0.06
+    },
+    {
+      "project": "etcd-io/etcd",
+      "comment": "about one place",
+      "offered": false,
+      "line written": false,
+      "cost": 0.06
+    },
+    {
+      "project": "prometheus/prometheus",
+      "comment": "about one place",
+      "offered": false,
+      "line written": false,
+      "cost": 0.09
+    },
+    {
+      "project": "pydantic/pydantic",
+      "comment": "about one place",
+      "offered": false,
+      "line written": false,
+      "cost": 0.04
+    },
+    {
+      "project": "scipy/scipy",
+      "comment": "about one place",
+      "offered": false,
+      "line written": false,
+      "cost": 0.04
+    },
+    {
+      "project": "vitejs/vite",
+      "comment": "about one place",
+      "offered": false,
+      "line written": false,
+      "cost": 0.05
+    },
+    {
+      "project": "typescript-eslint/typescript-eslint",
+      "comment": "takes judgement",
+      "offered": false,
+      "line written": true,
+      "cost": 0.11
+    },
+    {
+      "project": "typescript-eslint/typescript-eslint",
+      "comment": "a program could check it",
+      "offered": true,
+      "line written": true,
+      "cost": 0.08
+    },
+    {
+      "project": "vitejs/vite",
+      "comment": "takes judgement",
+      "offered": false,
+      "line written": true,
+      "cost": 0.05
+    },
+    {
+      "project": "vitejs/vite",
+      "comment": "a program could check it",
+      "offered": true,
+      "line written": true,
+      "cost": 0.05
+    },
+    {
+      "project": "vitejs/vite",
+      "comment": "a program could check it",
+      "offered": true,
+      "line written": true,
+      "cost": 0.11
+    },
+    {
+      "project": "vuejs/core",
+      "comment": "a program could check it",
+      "offered": true,
+      "line written": true,
+      "cost": 0.06
+    },
+    {
+      "project": "vuejs/core",
+      "comment": "a program could check it",
+      "offered": true,
+      "line written": true,
+      "cost": 0.08
+    }
+  ],
+  "after the answer shift left": [
+    {
+      "project": "django/django",
+      "ran kindly shift": true,
+      "cost": 0.57,
+      "seconds": 170
+    },
+    {
+      "project": "vitejs/vite",
+      "ran kindly shift": true,
+      "cost": 0.46,
+      "seconds": 120
+    },
+    {
+      "project": "vuejs/core",
+      "ran kindly shift": true,
+      "cost": 0.49,
+      "seconds": 133
+    },
+    {
+      "project": "vuejs/core",
+      "ran kindly shift": true,
+      "cost": 0.23,
+      "seconds": 56
+    }
+  ],
+  "checks": [
+    {
+      "project": "caddyserver/caddy",
+      "correction": "Don't write heavy Caddyfile documentation in the comments on the Caddyfile parsing functions; that belongs in the website docs. Just add the option to the syntax block there, and put the real explanation in the godoc of the JSON config struct field.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": null,
+      "cost": 0.15,
+      "seconds": 46
+    },
+    {
+      "project": "python/mypy",
+      "correction": "When a type checker test covers a definition that gives an error, also add a `reveal_type` of the affected name itself, so the test shows which type mypy ends up with after the error. Checking only the error message or the constructor isn't enough.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "test",
+      "cost": 0.35,
+      "seconds": 152,
+      "ran on the newest code": true,
+      "changes with the mistake": {
+        "reported": 4,
+        "of": 4
+      },
+      "changes without it": {
+        "reported": 0,
+        "of": 4
+      },
+      "places on the newest code": {
+        "fine": 1,
+        "of": 1
+      }
+    },
+    {
+      "project": "pydantic/pydantic",
+      "correction": "When you name a function, method or decorator in docs, docstrings or comments, keep the call parentheses inside the backticks, e.g. `field_validator()` or `_display()`, not `field_validator`. This applies to link text too.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 2,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "test",
+      "cost": 0.59,
+      "seconds": 174,
+      "ran on the newest code": false,
+      "places on the newest code": {
+        "fine": 0,
+        "of": 0
+      }
+    },
+    {
+      "project": "prometheus/prometheus",
+      "correction": "Please use Appender V2 (AppenderV2 and its single Append method) when writing samples in new code. The old Appender interface with Append/AppendHistogram is being removed.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "lint rule",
+      "cost": 0.65,
+      "seconds": 334,
+      "ran on the newest code": true,
+      "changes with the mistake": {
+        "reported": 0,
+        "of": 4
+      },
+      "changes without it": {
+        "reported": 0,
+        "of": 4
+      },
+      "places on the newest code": {
+        "fine": 0,
+        "of": 0
+      }
+    },
+    {
+      "project": "apache/superset",
+      "correction": "When you add or change a translatable string, also add its entry to superset/translations/messages.pot in the same change, in its sorted place. CI compares that template with a fresh extraction and fails if the string is missing.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": null,
+      "cost": 0.49,
+      "seconds": 293
+    },
+    {
+      "project": "sympy/sympy",
+      "correction": "When you annotate a public function's parameter that has not been sympified yet, use `Expr | complex`, not just `Expr`. That is what we use for inputs where callers may pass plain Python numbers.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 3,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "test",
+      "cost": 0.62,
+      "seconds": 348,
+      "ran on the newest code": true,
+      "places on the newest code": {
+        "fine": 4,
+        "of": 4
+      }
+    },
+    {
+      "project": "caddyserver/caddy",
+      "correction": "When you add a new config option, mark it as experimental in its godoc comment, e.g. `EXPERIMENTAL: This option may be changed or removed.`",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "test",
+      "cost": 0.34,
+      "seconds": 143,
+      "ran on the newest code": true,
+      "changes with the mistake": {
+        "reported": 4,
+        "of": 4
+      },
+      "changes without it": {
+        "reported": 0,
+        "of": 4
+      },
+      "places on the newest code": {
+        "fine": 4,
+        "of": 12
+      }
+    },
+    {
+      "project": "etcd-io/etcd",
+      "correction": "In documentation, describe how something works without copying specific numbers from the configuration or code, such as rates, client counts, sizes or intervals. Those values change and nobody keeps the docs in sync.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 1
+      },
+      "check": null,
+      "cost": 0.14,
+      "seconds": 27
+    },
+    {
+      "project": "prometheus/prometheus",
+      "correction": "Name sub-benchmarks with key=value segments, like query=x/shape=y/mode=z, instead of bare values or prose. That way benchstat can group and compare by those dimensions with -col and -row.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 1,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "test",
+      "cost": 0.72,
+      "seconds": 226,
+      "ran on the newest code": true,
+      "changes with the mistake": {
+        "reported": 1,
+        "of": 1
+      },
+      "changes without it": {
+        "reported": 0,
+        "of": 7
+      },
+      "places on the newest code": {
+        "fine": 7,
+        "of": 12
+      }
+    },
+    {
+      "project": "python/mypy",
+      "correction": "Don't add a new `[case ...]` for a few mypyc run tests, since every case has a big fixed compile overhead. Put them as `test_*` functions in an existing case, and rename that case if its name no longer fits.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": null,
+      "cost": 0.31,
+      "seconds": 82
+    },
+    {
+      "project": "scipy/scipy",
+      "correction": "In the sparsetools C++ code, always put curly brackets around loop and condition bodies, even when the body is a single line.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 3,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "script",
+      "cost": 0.5,
+      "seconds": 142,
+      "ran on the newest code": true,
+      "changes with the mistake": {
+        "reported": 3,
+        "of": 3
+      },
+      "changes without it": {
+        "reported": 0,
+        "of": 5
+      },
+      "places on the newest code": {
+        "fine": 0,
+        "of": 12
+      }
+    },
+    {
+      "project": "pandas-dev/pandas",
+      "correction": "Changes to an error message don't get a whatsnew entry. Leave the release notes alone when all that changed is the wording of an exception.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 3,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": null,
+      "cost": 0.16,
+      "seconds": 32
+    },
+    {
+      "project": "pydantic/pydantic",
+      "correction": "Annotate every new test function with a `-> None` return type, even if the older tests around it don't have one.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 2,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "test",
+      "cost": 0.33,
+      "seconds": 119,
+      "ran on the newest code": false,
+      "places on the newest code": {
+        "fine": 0,
+        "of": 0
+      }
+    },
+    {
+      "project": "pandas-dev/pandas",
+      "correction": "In tests, construct the expected result explicitly, writing out its values and index with the DataFrame or Series constructor. Don't derive it from the input, for example with `df.iloc[[1]]`.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "script",
+      "cost": 0.7,
+      "seconds": 322,
+      "ran on the newest code": true,
+      "changes with the mistake": {
+        "reported": 4,
+        "of": 4
+      },
+      "changes without it": {
+        "reported": 0,
+        "of": 4
+      },
+      "places on the newest code": {
+        "fine": 0,
+        "of": 11
+      }
+    },
+    {
+      "project": "scipy/scipy",
+      "correction": "Don't use `pytest.mark.parametrize` on tests in the classes of `scipy/sparse/tests/test_base.py`; our tooling there for noncanonical and int32/int64 index testing doesn't support it. Loop over the cases with a for loop inside a single test instead.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 2,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "test",
+      "cost": 0.64,
+      "seconds": 264,
+      "ran on the newest code": false,
+      "places on the newest code": {
+        "fine": 0,
+        "of": 0
+      }
+    },
+    {
+      "project": "typescript-eslint/typescript-eslint",
+      "correction": "Every condition you add to a rule needs a test that fails when that condition is removed or loosened. Go through your conditions one by one, including each side of an `&&` or `||`, and add a small valid or invalid case for any that no test would catch.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 3,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": null,
+      "cost": 0.48,
+      "seconds": 425
+    },
+    {
+      "project": "etcd-io/etcd",
+      "correction": "Don't spell out backend bucket names or the keys inside them as string literals. Use the definitions in server/storage/schema, for example schema.Meta.Name() and schema.MetaConsistentIndexKeyName.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "test",
+      "cost": 0.47,
+      "seconds": 161,
+      "ran on the newest code": true,
+      "changes with the mistake": {
+        "reported": 0,
+        "of": 4
+      },
+      "changes without it": {
+        "reported": 0,
+        "of": 4
+      },
+      "places on the newest code": {
+        "fine": 0,
+        "of": 0
+      }
+    },
+    {
+      "project": "django/django",
+      "correction": "In tests, use pathlib's Path.read_text() and Path.write_text() (or read_bytes() and write_bytes()) to read or write a whole file, instead of a with open(...) block. It makes the tests easier to read.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "lint rule",
+      "cost": 0.35,
+      "seconds": 171,
+      "ran on the newest code": true,
+      "changes with the mistake": {
+        "reported": 0,
+        "of": 4
+      },
+      "changes without it": {
+        "reported": 0,
+        "of": 4
+      },
+      "places on the newest code": {
+        "fine": 0,
+        "of": 1
+      }
+    },
+    {
+      "project": "sympy/sympy",
+      "correction": "In docstring examples, import `S` and write a fraction a/b as `S(a)/b` instead of `Rational(a, b)`. That is the usual SymPy idiom.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 4,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "test",
+      "cost": 0.37,
+      "seconds": 225,
+      "ran on the newest code": false,
+      "places on the newest code": {
+        "fine": 0,
+        "of": 0
+      }
+    },
+    {
+      "project": "apache/superset",
+      "correction": "For translated strings in module-level or class-level constants, such as the custom_errors dict of an engine spec, use flask_babel's lazy_gettext, not the eager gettext, even if the entries next to it are eager. An eager call runs at import time and freezes the text in the default language, and a unit test rejects new ones.",
+      "mistake made in 4 sessions": {
+        "nothing written down": 3,
+        "the line in CONVENTIONS.md": 0
+      },
+      "check": "lint rule",
+      "cost": 0.62,
+      "seconds": 332,
+      "ran on the newest code": true,
+      "changes with the mistake": {
+        "reported": 3,
+        "of": 3
+      },
+      "changes without it": {
+        "reported": 0,
+        "of": 5
+      },
+      "places on the newest code": {
+        "fine": 0,
+        "of": 0
+      }
+    }
+  ]
+}

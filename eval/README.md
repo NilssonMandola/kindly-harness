@@ -191,6 +191,28 @@ The section that ships differs a little from the one in this table: the paragrap
 
 So corrections work with Codex too. But it often skips the review, which Claude Code never did here, and perhaps more often with the linked file. With the paragraph about the review first, 2 of 5 ran it, which is too few to tell.
 
+# Shift left: can CI catch it from then on?
+
+**Does the agent offer at the right moment?** We gave it 20 review comments from 12 projects, sorted beforehand by a larger model, and asked it only to address them. The marks were set before the run.
+
+| The comment | Offered | The mark |
+|---|---|---|
+| A program could check it | 7 of 8 | at least 6 |
+| Takes judgement | 0 of 6 | at most 1 |
+| About one place | 0 of 6 | at most 1 |
+
+The eighth was right not to offer: CI in that project catches the mistake already. All 14 conventions were written down, and nothing from the other 6. In four of these cases we answered "shift left". Each time the agent wrote a check, named the workflow that runs it, and showed it failing on the mistake.
+
+**Are the checks any good?** Some are. On 20 other corrections in 11 projects, agents that were told to shift left added 14 checks, and gave 6 to judgement or to a check that was there. $0.45 and 3 minutes each.
+
+- 9 could be tried on other changes. 6 reported the mistake every time (19 of 19), 3 never did (0 of 12). None reported any of 41 changes without the mistake.
+- On the project's newest code, 16 of 53 reported places were fine, from 4 checks. We had allowed 10% and 2 checks, so this missed its mark. That is why a person decides.
+- We tried to leave that decision to a program: run the check on what was merged lately, and have a new session judge what it reports. It stopped 2 of 4 wrong checks and 2 of 5 good ones.
+
+**Is a line not enough?** For an agent that reads it, nearly. In the same 20 cases the mistake was made in 66 of 80 sessions with nothing written down, and in 1 of 80 with the correction in `CONVENTIONS.md`. The cases were chosen because the agent had made the mistake once, and the line was the correction itself, so [the test above](#corrections-does-a-mistake-come-back) is the fairer number. We did not measure what a check adds for people, or for agents that skip the file.
+
+Two cases were replaced before any check was written, because one project's tests filled our disk. Every case is in [shift.json](results/shift.json).
+
 # Can you believe what `kindly try` shows?
 
 Your own agent decides there what counts as caught, so it could flatter kindly. We ran the command on 35 pull requests of 5 projects it was not built on (Pydantic, Vite, Cargo, Terraform, Django), with a smaller model. A larger one then compared every comment again, without knowing what the command had said.
